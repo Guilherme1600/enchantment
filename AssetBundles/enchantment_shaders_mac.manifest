@@ -1,0 +1,39 @@
+ManifestFileVersion: 0
+CRC: 3964519768
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 533dbf837a5d343d349aaa5fc03d0f69
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 11fd817fef1f2e704711e3a1e0c8427a
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 533dbf837a5d343d349aaa5fc03d0f69
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Shaders/Enchantment_Default.shader
+- Assets/Prism_0.png
+- Assets/Shaders/Enchantment Electric Current.shader
+- Assets/MatrixRainCharset.png
+- Assets/Prism_4.png
+- Assets/MatrixRainCharset_2.png
+- Assets/Shaders/Enchantment Prism.shader
+- Assets/Prism_1.png
+- Assets/Shaders/Enchantment Meteor.shader
+- Assets/Shaders/Enchantment Data flow.shader
+- Assets/MatrixRainCharset_1.png
+- Assets/Prism_2.png
+- Assets/Shaders/Enchantment Water Ripple.shader
+- Assets/Prism_5.png
+- Assets/Shaders/Enchantment Flame.shader
+- Assets/Shaders/EnchantOutline_BlackDetect.shader
+Dependencies: []

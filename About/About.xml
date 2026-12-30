@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>RIM Enchantment Craft</name>
+	<packageId>SunsetModerTeam.RIMEnchantmentExpansion</packageId>
+	<author>残阳Mod制作组</author>
+	<supportedVersions>
+		<li>1.6</li>
+		<li>1.7</li>
+	</supportedVersions>
+	<description>Enchanting is an ancient and mysterious art. By inscribing powerful incantations onto items, it grants their users unparalleled strength. Some say enchantment is a magic that springs from the depths of the soul, while others believe it to be a gift from archotechs. Regardless of its origins, this potent craft has truly reshaped the entire RimWorld.\n\nThis mod introduces an enchantment table and a variety of enchantment affixes, allowing you to consume pawns' skill levels and use jade as a medium to apply enchantments onto apparel and equipment.\n\nItems with enchantment affixes will feature an enchanted glint effect. If you don't like it, you can adjust this in the settings.
+	</description>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>co.uk.epicguru.meleeanimation</li>
+	  </loadAfter>
+</ModMetaData>

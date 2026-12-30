@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Combat Extended</li> <!-- 这里使用 Mod 在游戏内的显示名称 -->
+        </mods>
+
+        <!-- 关键修正点：match 和 nomatch 节点本身就是 PatchOperation -->
+        <!-- 如果找到 CE，执行这里的 PatchOperationSequence -->
+        <match Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationRemove">
+                    <xpath>Defs/REE.EnchantmentAttributeDef[defName="REE_Burst"]</xpath>
+                </li>
+                <li Class="PatchOperationRemove">
+                    <xpath>Defs/REE.EnchantmentAttributeDef[defName="REE_Barrage"]</xpath>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>
