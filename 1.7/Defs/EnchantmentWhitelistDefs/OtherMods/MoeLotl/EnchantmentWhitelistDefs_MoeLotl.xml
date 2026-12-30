@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MoeLotl_NameSpace</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>NameSpace</whitelistType>
+    <typeString>Axolotl</typeString>
+  </REE.EnchantmentWhitelistDef>
+
+</Defs>

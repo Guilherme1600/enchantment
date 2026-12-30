@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<DamageDef ParentName="Bomb">
+		<defName>REE_FrozenExplosion</defName>
+		<label>frozen</label>
+		<additionalHediffs>
+			<li>
+				<hediff>REE_ColdSlowdown</hediff>
+				<severityPerDamageDealt>0.03</severityPerDamageDealt>
+				<inverseStatScaling>false</inverseStatScaling>
+				<victimSeverityScalingByInvBodySize>true</victimSeverityScalingByInvBodySize>
+				<severityFixed>0.3</severityFixed>
+			</li>
+		</additionalHediffs>
+		<applyAdditionalHediffsIfHuntingForFood>false</applyAdditionalHediffsIfHuntingForFood>
+		<hediff>Frostbite</hediff>
+		<workerClass>DamageWorker_Frostbite</workerClass>
+		<harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
+		<canUseDeflectMetalEffect>false</canUseDeflectMetalEffect>
+		<explosionColorCenter>(215, 215, 240)</explosionColorCenter>
+		<explosionColorEdge>(205, 205, 220)</explosionColorEdge>
+		<buildingDamageFactorImpassable>0.01</buildingDamageFactorImpassable>
+		<buildingDamageFactorPassable>0.01</buildingDamageFactorPassable>
+	</DamageDef>
+
+	<DamageDef ParentName="Flame">
+		<defName>REE_ChargeAttachment</defName>
+		<label>charge attachment</label>
+		<additionalHediffs>
+			<li>
+				<hediff>REE_ThunderStrike</hediff>
+				<severityPerDamageDealt>0.033</severityPerDamageDealt>
+				<inverseStatScaling>false</inverseStatScaling>
+				<victimSeverityScalingByInvBodySize>true</victimSeverityScalingByInvBodySize>
+				<severityFixed>0.24</severityFixed>
+			</li>
+		</additionalHediffs>
+		<applyAdditionalHediffsIfHuntingForFood>false</applyAdditionalHediffsIfHuntingForFood>
+		<buildingDamageFactorImpassable>0.01</buildingDamageFactorImpassable>
+		<buildingDamageFactorPassable>0.01</buildingDamageFactorPassable>
+		<workerClass>DamageWorker_AddInjury</workerClass>
+	</DamageDef>
+
+
+	<DamageDef ParentName="Bullet">
+		<defName>REE_Anesthesia</defName>
+		<label>anesthesia</label>
+		<additionalHediffs>
+			<li>
+				<hediff>REE_Anesthesia</hediff>
+				<severityPerDamageDealt>0.020</severityPerDamageDealt>
+				<inverseStatScaling>false</inverseStatScaling>
+				<victimSeverityScalingByInvBodySize>false</victimSeverityScalingByInvBodySize>
+				<severityFixed>0.1</severityFixed>
+			</li>
+		</additionalHediffs>
+		<applyAdditionalHediffsIfHuntingForFood>false</applyAdditionalHediffsIfHuntingForFood>
+		<buildingDamageFactorImpassable>0.01</buildingDamageFactorImpassable>
+		<buildingDamageFactorPassable>0.01</buildingDamageFactorPassable>
+		<workerClass>DamageWorker_AddInjury</workerClass>
+	</DamageDef>
+
+	<!-- ============心灵灼伤 PsychicBurn============ -->
+	<!-- 直接造成HP伤害，伤害数值由附魔的心灵敏感度结算（psychicDamageScale）按目标心灵敏感度缩放 -->
+	<DamageDef ParentName="Bullet">
+		<defName>REE_PsychicBurn</defName>
+		<label>psychic burn</label>
+		<!-- 覆盖父定义Bullet的枪伤显示，改为灼伤 -->
+		<hediff>Burn</hediff>
+		<applyAdditionalHediffsIfHuntingForFood>false</applyAdditionalHediffsIfHuntingForFood>
+		<buildingDamageFactorImpassable>0.01</buildingDamageFactorImpassable>
+		<buildingDamageFactorPassable>0.01</buildingDamageFactorPassable>
+		<!-- 心灵伤害不会像普通攻击那样被金属盔甲弹开 -->
+		<canUseDeflectMetalEffect>false</canUseDeflectMetalEffect>
+		<workerClass>DamageWorker_AddInjury</workerClass>
+	</DamageDef>
+
+	<!-- ============弱点暴露 ExposedWeakness============ -->
+	<DamageDef ParentName="Bullet">
+		<defName>REE_ExposedWeakness</defName>
+		<label>exposed weakness</label>
+		<additionalHediffs>
+			<li>
+				<hediff>REE_ExposedWeakness</hediff>
+				<severityPerDamageDealt>0.03</severityPerDamageDealt>
+				<inverseStatScaling>false</inverseStatScaling>
+				<victimSeverityScalingByInvBodySize>true</victimSeverityScalingByInvBodySize>
+				<severityFixed>0.3</severityFixed>
+			</li>
+		</additionalHediffs>
+		<applyAdditionalHediffsIfHuntingForFood>false</applyAdditionalHediffsIfHuntingForFood>
+		<buildingDamageFactorImpassable>0.01</buildingDamageFactorImpassable>
+		<buildingDamageFactorPassable>0.01</buildingDamageFactorPassable>
+		<workerClass>DamageWorker_AddInjury</workerClass>
+	</DamageDef>
+</Defs>

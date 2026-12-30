@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 附魔物品库存标签：与"允许生物编码武器/允许尸体"同一机制。
+       挂 Root 分类 → 出现在所有 ThingFilter 界面（储存区/贸易/工作台）列表顶部。
+       默认勾选（允许），玩家可在特定储存区取消勾选以排除已附魔物品。 -->
+  <SpecialThingFilterDef>
+    <defName>REE_AllowEnchantedItems</defName>
+    <label>allow enchanted items</label>
+    <description>Allow items that carry enchantments.</description>
+    <parentCategory>Root</parentCategory>
+    <allowedByDefault>true</allowedByDefault>
+    <saveKey>allowEnchantedItems</saveKey>
+    <workerClass>REE.SpecialThingFilterWorker_Enchanted</workerClass>
+  </SpecialThingFilterDef>
+</Defs>

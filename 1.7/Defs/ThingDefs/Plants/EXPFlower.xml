@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+
+
+  <!-- 经验花 -->
+  <REE.ThingDef_Plant_exDraw ParentName="PlantBase">
+    <defName>REE_Plant_EXPFlower</defName>
+    <label>EXP Flower</label>
+    <description>Once matured, the EXP Flower can be absorbed by the Experience Book to grant levels.</description>
+    <thingClass>REE.Plant_exDraw</thingClass>
+    <altitudeLayer>LowPlant</altitudeLayer>
+    <neverMultiSelect>false</neverMultiSelect>
+    <graphicData>
+      <texPath>REE/Things/Plant/EXPFlower/EXPFlower</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <uiIconScale>1</uiIconScale>
+    <selectable>true</selectable>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Nutrition>0.1</Nutrition>
+    </statBases>
+    <graphicData_ed>
+      <shaderType>MoteGlow</shaderType>
+      <texPath>REE/Things/Plant/EXPFlower/EXPFlower_ED/EXPFlower</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <color>(1,1,1,0.3)</color>
+      <drawOffset>(0,0.5,0)</drawOffset>
+      <drawSize>2</drawSize>
+    </graphicData_ed>
+    <selectable>true</selectable>
+    <fillPercent>0.20</fillPercent>
+    <pathCost>10</pathCost>
+    <plant>
+
+      <sowMinSkill>6</sowMinSkill>
+      <sowResearchPrerequisites Inherit="False">
+        <li>REE_Research_ExperienceBook</li>
+      </sowResearchPrerequisites>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <mustBeWildToSow>false</mustBeWildToSow>
+      <harvestMinGrowth>0.65</harvestMinGrowth>
+      <immatureGraphicPath>REE/Things/Plant/EXPFlower/EXPFlower_immature</immatureGraphicPath>
+      <dieIfNoSunlight>False</dieIfNoSunlight>
+      <maxOptimalGrowthTemperature>55</maxOptimalGrowthTemperature>
+      <minOptimalGrowthTemperature>-20</minOptimalGrowthTemperature>
+      <growMinGlow>-1</growMinGlow>
+      <treeLoversCareIfChopped>false</treeLoversCareIfChopped>
+      <fertilitySensitivity>0.5</fertilitySensitivity>
+      <growDays>8</growDays>
+      <wildClusterRadius>0</wildClusterRadius>
+      <wildClusterWeight>0</wildClusterWeight>
+      <visualSizeRange>0.7~1.2</visualSizeRange>
+      <topWindExposure>0.20</topWindExposure>
+      <wildOrder>0</wildOrder>
+      <dieFromToxicFallout>False</dieFromToxicFallout>
+    </plant>
+  </REE.ThingDef_Plant_exDraw>
+</Defs>

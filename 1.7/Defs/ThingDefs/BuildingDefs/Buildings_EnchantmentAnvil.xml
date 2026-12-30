@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>REE_EnchantmentAnvil</defName>
+    <label>enchantment anvil</label>
+    <description>By consuming the pawn's skill levels, you can transfer enchantments from one item to another, or remove enchantments from an item. Items near the anvil can be used without being equipped.</description>
+    <thingClass>REE.Building_Anvil_REE</thingClass>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <statBases>
+      <WorkToBuild>7000</WorkToBuild>
+      <MaxHitPoints>520</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Mass>18</Mass>
+    </statBases>
+    <thingCategories>
+      <li>BuildingsProduction</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>REE/Things/Building/EnchantmentAnvil/Anvil</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(3.5,3.5)</drawSize>
+      <shadowData>
+        <volume>(3,0.5,1)</volume>
+      </shadowData>
+      <damageData>
+        <rect>(0.1,0.1,2.8,0.8)</rect>
+      </damageData>
+    </graphicData>
+    <designationCategory>REE_EnchantmentBuilding</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <size>(3,1)</size>
+    <researchPrerequisites>
+      <li>REE_Research_EnchantmentTable</li>
+    </researchPrerequisites>
+    <costList>
+      <Jade>30</Jade>
+      <Steel>130</Steel>
+      <WoodLog>75</WoodLog>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <building>
+      <paintable>true</paintable>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <comps>
+      <li Class="REE.CompProperties_Enchantment">
+        <enchantmentTags>
+          <li>BuildingEffect</li>
+        </enchantmentTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+</Defs>

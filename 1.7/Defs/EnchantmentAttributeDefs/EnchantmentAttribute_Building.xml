@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 虚空装填 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_VoidReload</defName>
+    <label>void reload</label>
+    <description>The building automatically reload a certain amount of fuel at regular intervals, or repair the barrel.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BuildingRefuelableEffect</li>
+      <li>Reload</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Reload</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.45</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>8</additionalJadeCost>
+    <additionalLevelCost>6</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <li Class="REE.EnchantmentFunction_SecondRefresh">
+          <level>1</level>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <intervalSeconds>15</intervalSeconds>
+          <restoreFuelPercentage>0.05</restoreFuelPercentage>
+          <restoreFuelPercentageAG>0.025</restoreFuelPercentageAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 无限 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Infinite</defName>
+    <label>infinite</label>
+    <description>The turret automatically refills all of its fuel every second, enabling continuous and sustained fire without the need for manual refueling. Weapons enchanted with this will automatically refill their ability charges while held. However, the enchantment's energy consumption significantly reduces projectile damage.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>BuildingEffect</li>
+      <li>Infinite</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Infinite</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.1</enchantmentCommonality>
+    <returnValuePerLevel>4</returnValuePerLevel>
+    <additionalJadeCost>12</additionalJadeCost>
+    <additionalLevelCost>20</additionalLevelCost>
+    <expensiveness>5</expensiveness>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <li Class="REE.EnchantmentFunction_SecondRefresh">
+          <level>1</level>
+          <intervalSeconds>1</intervalSeconds>
+          <restoreFuelPercentage>1</restoreFuelPercentage>
+          <!-- 每次刷新给武器 Ability（如下挂榴弹）补充 999 发，封顶到上限不溢出 -->
+          <restoreAbilityCharges>999</restoreAbilityCharges>
+        </li>
+        <li Class="REE.EnchantmentFunction_ProjectileDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.5</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 舒适 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Comfortable</defName>
+    <label>comfortable</label>
+    <description>Chair and bed with this enchantment will significantly increase comfort.You need to use an enchantment book to transfer the attributes to the building</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BuildingEffect</li>
+      <li>Comfortable</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Comfortable</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <enchantmentCommonality>0.825</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>Comfort</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>BedRestEffectiveness</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 医疗设施 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_MedicalFacility</defName>
+    <label>medical facility</label>
+    <description>Beds and medical buildings with this enchantment will significantly improve patients' immunity gain speed and surgery success chance.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BuildingEffect</li>
+      <li>Medical</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Medical</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <enchantmentCommonality>0.7</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>ImmunityGainSpeedFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.3</defaultPercentage>
+          <defaultPercentageAG>0.2</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>SurgerySuccessChanceFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.3</defaultPercentage>
+          <defaultPercentageAG>0.2</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 效率 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Efficiency</defName>
+    <label>efficiency</label>
+    <description>Production buildings with this enchantment will have significantly increased efficiency.You need to use an enchantment book to transfer the attributes to the building</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BuildingEffect</li>
+      <li>Efficiency</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Efficiency</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <wealth>70</wealth>
+    <enchantmentCommonality>0.95</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>WorkTableWorkSpeedFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.1</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+</Defs>

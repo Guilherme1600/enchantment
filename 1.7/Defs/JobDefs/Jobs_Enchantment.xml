@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <JobDef>
+    <defName>REE_OpenEnchantmentTableDialog</defName>
+    <driverClass>REE.JobDriver_OpenEnchantmentTableDialog</driverClass>
+    <reportString>perform enchantment at TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>REE_OpenEnchantmentAnvilDialog</defName>
+    <driverClass>REE.JobDriver_OpenEnchantmentAnvilDialog</driverClass>
+    <reportString>perform enchantment at TargetA.</reportString>
+  </JobDef>
+  
+  <JobDef>
+    <defName>REE_UseEnchantmentBook</defName>
+    <driverClass>REE.JobDriver_UseEnchantmentBook</driverClass>
+    <reportString>Enchant TargetA using an enchanted book.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>REE_UseDisenchantBook</defName>
+    <driverClass>REE.JobDriver_UseDisenchantBook</driverClass>
+    <reportString>Absorb the enchantment from TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+
+
+  <JobDef>
+    <defName>REE_UseExperienceBook</defName>
+    <label>Use Experience Book</label>
+    <description>Use the experience book to absorb or inject experience.</description>
+    <driverClass>REE.JobDriver_UseExperienceBook</driverClass>
+    <reportString>Using experience book.</reportString>
+  </JobDef>
+  
+  <JobDef>
+    <defName>REE_AbsorbExperience</defName>
+    <label>Absorb Experience</label>
+    <description>Absorb skill experience from TargetA.</description>
+    <driverClass>REE.JobDriver_AbsorbExperience</driverClass>
+    <reportString>Absorbing experience.</reportString>
+  </JobDef>
+  
+  <JobDef>
+    <defName>REE_InjectExperience</defName>
+    <label>Inject Experience</label>
+    <description>Inject stored experience into TargetA.</description>
+    <driverClass>REE.JobDriver_InjectExperience</driverClass>
+    <reportString>Injecting experience.</reportString>
+  </JobDef>
+</Defs>

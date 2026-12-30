@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 虚弱诅咒 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_WeakCurse</defName>
+    <label>weak curse</label>
+    <description>Reduce damage of bullets and melee weapons by 50%.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>BuildingEffect</li>
+      <li>Curse</li>
+      <li>WeakCurse</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>WeakCurse</li>
+    </conflictTags>
+    <textColor>(225,0,0)</textColor>
+    <wealth>-100</wealth>
+    <enchantmentCommonality>0.1</enchantmentCommonality>
+    <returnValuePerLevel>-2</returnValuePerLevel>
+    <Maxlevel>1</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index+offsetValue -->
+
+        <li Class="REE.EnchantmentFunction_ProjectileDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.5</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_MeleeDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.5</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 沉重诅咒 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_HeavinessCurse</defName>
+    <label>heaviness curse</label>
+    <description>This enchantment significantly increases the time it takes to equip armor, while also reducing movement speed.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Curse</li>
+      <li>HeavinessCurse</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>HeavinessCurse</li>
+    </conflictTags>
+    <textColor>(225,0,0)</textColor>
+    <wealth>-100</wealth>
+    <enchantmentCommonality>0.1</enchantmentCommonality>
+    <returnValuePerLevel>-5</returnValuePerLevel>
+    <Maxlevel>1</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>EquipDelay</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>2</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MoveSpeed</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.3</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 神化诅咒 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_ApotheosisCurse</defName>
+    <label>apotheosis curse</label>
+    <description>You can't enchant Mending again while having this curse</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>BuildingEffect</li>
+      <li>Curse</li>
+      <li>Apotheosis</li>
+    </enchantmentTags>
+    <conflictTags>
+    </conflictTags>
+    <textColor>(225,0,0)</textColor>
+    <wealth>200</wealth>
+    <expensiveness>5</expensiveness>
+    <enchantmentCommonality>-1</enchantmentCommonality>
+    <returnValuePerLevel>-15</returnValuePerLevel>
+    <Maxlevel>1</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 昂贵诅咒 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_ExpensiveCurse</defName>
+    <label>expensive curse</label>
+    <description>This curse greatly increases the market value of the enchanted item, making it much more expensive. The curse also increases the level cost of enchanting.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>ApparelEffect</li>
+      <li>BuildingEffect</li>
+      <li>Curse</li>
+      <li>ExpensiveCurse</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>ExpensiveCurse</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <textColor>(225,0,0)</textColor>
+    <expensiveness>10</expensiveness>
+    <wealth>1000</wealth>
+    <enchantmentCommonality>0.05</enchantmentCommonality>
+    <returnValuePerLevel>-2</returnValuePerLevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 病弱诅咒 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_PlagueCurse</defName>
+    <label>plague curse</label>
+    <description>Wearing apparel with this curse greatly reduces the wearer's immunity gain speed, making them more susceptible to diseases and slower to recover.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Curse</li>
+      <li>PlagueCurse</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>PlagueCurse</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <textColor>(225,0,0)</textColor>
+    <wealth>-100</wealth>
+    <enchantmentCommonality>0.05</enchantmentCommonality>
+    <returnValuePerLevel>-2</returnValuePerLevel>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <!-- 免疫获得速度 -10%（更容易患病、更难痊愈） -->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>ImmunityGainSpeedFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.1</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 失智（智慧的反向诅咒） -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Feeblemind</defName>
+    <label>feeblemind</label>
+    <description>Wearing helmets and hats with this curse greatly reduces the wearer's experience gain rate and research speed.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelHeadEffect</li>
+      <li>Research</li>
+      <li>Curse</li>
+      <li>Feeblemind</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Research</li>
+      <li>Feeblemind</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <textColor>(225,0,0)</textColor>
+    <wealth>-100</wealth>
+    <enchantmentCommonality>0.05</enchantmentCommonality>
+    <returnValuePerLevel>-2</returnValuePerLevel>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <!-- 经验获取率：L1=0.85 -->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>GlobalLearningFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.1</defaultPercentage>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <!-- 研究速度（智慧的反向）：L1=0.85 -->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>ResearchSpeed</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.1</defaultPercentage>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+</Defs>

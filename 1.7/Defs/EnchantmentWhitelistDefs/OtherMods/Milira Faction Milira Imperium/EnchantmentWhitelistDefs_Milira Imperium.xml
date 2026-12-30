@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_NameSpace</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>NameSpace</whitelistType>
+    <typeString>MiliraImperium</typeString>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_GreatSword_Pirate_Enhanced</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef1</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_MoonLightGreatSword</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef2</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_Arteria</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef3</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_HolySword</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+  
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef4</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_DragonslayerSpear</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef5</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_Rakuyo</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+  
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef6</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_ShatteredGreatSword</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef7</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_SingleHandblade</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MiliraImperium_ThingDef8</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_GreatSword_Pirate</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+  
+</Defs>

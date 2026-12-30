@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+  <!-- 快速瞄准 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_QuickAim</defName>
+    <label>qick aim</label>
+    <description>Reduce the warm-up time when aiming with ranged weapons. The effect increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>Warming</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Warming</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <expensiveness>2</expensiveness>
+    <enchantmentCommonality>0.65</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>3</additionalJadeCost>
+    <additionalLevelCost>1</additionalLevelCost>
+    <wealth>60</wealth>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_VerbWarming">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.25</index>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 连发 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Burst</defName>
+    <label>burst</label>
+    <description>This enchantment increases the number of consecutive shots of the weapon's bullets.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>Burst</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Burst</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.25</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>3</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_VerbBurst">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.5</defaultPercentage>
+          <defaultPercentageAG>0.5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 爆发连射 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Barrage</defName>
+    <label>barrage</label>
+    <description>Significantly increases the number of shots per burst, but reduces the damage of each projectile.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>Burst</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Burst</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <textColor>(255,125,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.15</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>3</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_VerbBurst">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1.5</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_ProjectileDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.3</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 快速冷却 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_QuickCooling</defName>
+    <label>qick cooling</label>
+    <description>Reduce cooldown time when aiming with weapons. The effect increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>Cooldown</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Cooldown</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentCommonality>0.55</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>3</additionalJadeCost>
+    <additionalLevelCost>1</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>RangedWeapon_Cooldown</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.25</index>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MeleeWeapon_CooldownMultiplier</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.25</index>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 强力 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Powerful</defName>
+    <label>powerful</label>
+    <description>Increase the damage of melee and ranged weapons.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>BuildingEffect</li>
+      <li>IncreasedPower</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>IncreasedPower</li>
+    </conflictTags>
+    <enchantmentCommonality>0.7</enchantmentCommonality>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index+offsetValue -->
+
+        <li Class="REE.EnchantmentFunction_ProjectileDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_MeleeDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 重击 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_HeavyStrike</defName>
+    <label>heavy strike</label>
+    <description>Increases melee and bullet damage by 75%, but also increases weapon cooldown time by 100%.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>IncreasedPower</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>IncreasedPower</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <expensiveness>2</expensiveness>
+    <textColor>(255,125,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.15</enchantmentCommonality>
+    <returnValuePerLevel>5</returnValuePerLevel>
+    <additionalJadeCost>8</additionalJadeCost>
+    <additionalLevelCost>8</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index+offsetValue -->
+
+        <li Class="REE.EnchantmentFunction_ProjectileDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.75</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_MeleeDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.75</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>RangedWeapon_Cooldown</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MeleeWeapon_CooldownMultiplier</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  
+  <!-- 狂战 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Berserker</defName>
+    <label>berserker</label>
+    <description>Increases melee and bullet damage, reduces weapon cooldown time, and boosts movement speed. However, the user also takes more damage.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>IncreasedPower</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>IncreasedPower</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <expensiveness>4</expensiveness>
+    <textColor>(255,125,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.15</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>6</additionalJadeCost>
+    <additionalLevelCost>6</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <li Class="REE.EnchantmentFunction_ProjectileDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.3</defaultPercentage>
+          <defaultPercentageAG>0.3</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentFunction_MeleeDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.3</defaultPercentage>
+          <defaultPercentageAG>0.3</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>RangedWeapon_Cooldown</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.2</defaultPercentage>
+          <defaultPercentageAG>-0.1</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MeleeWeapon_CooldownMultiplier</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.2</defaultPercentage>
+          <defaultPercentageAG>-0.1</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>MoveSpeed</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.1</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>IncomingDamageFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.2</defaultPercentage>
+          <defaultPercentageAG>0.2</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 追踪之刃（增加近战命中率） -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_TrackingBlade</defName>
+    <label>tracking blade</label>
+    <description>Increases melee hit chance, making attacks more likely to connect with the target. The effect increases with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>MeleeEffect</li>
+      <li>MeleeAccuracy</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>MeleeAccuracy</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.5</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MeleeHitChance</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.2</defaultPercentage>
+          <defaultPercentageAG>0.1</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 穿甲 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_APBullet</defName>
+    <label>AP bullet</label>
+    <description>This enchantment will increase the bullet's armor-piercing efficiency</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>Armor-piercing</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Armor-piercing</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>RangedWeapon_ArmorPenetrationMultiplier</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.1</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 横扫之刃 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_SweepingEdge</defName>
+    <label>sweeping edge</label>
+    <description>When attacking a target with a melee weapon, deal damage to additional nearby hostile target.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>MeleeEffect</li>
+      <li>AreaAttack</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>AreaAttack</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.45</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>3</additionalJadeCost>
+    <additionalLevelCost>2</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index+offsetValue -->
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <areaDamageRange>1</areaDamageRange>
+          <areaDamageRangeAG>0.5</areaDamageRangeAG>
+          <areaDamageMaxNum>2</areaDamageMaxNum>
+          <areaDamageMaxNumAG>1</areaDamageMaxNumAG>
+          <areaDamageAttenuation>0.5</areaDamageAttenuation>
+          <areaDamageAttenuationAG>-0.1</areaDamageAttenuationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+  <!-- ?1抢救!? -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_EmergencyRepair</defName>
+    <label>emergency repair</label>
+    <description>Fully repair when durability is below half, then destroy the enchantment.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>MeleeEffect</li>
+      <li>BulletEffect</li>
+      <li>ApparelEffect</li>
+      <li>BuildingEffect</li>
+      <li>Repair</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Repair</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <enchantmentCommonality>0.7</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index+offsetValue -->
+
+        <li Class="REE.EnchantmentFunction_ItemDamaged">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <effectivePointPercentage>0.5</effectivePointPercentage>
+          <restorePointPercentage>0.5</restorePointPercentage>
+          <isDisposable>true</isDisposable>
+          <message>Trigger emergency maintenance!</message>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+  <!-- 经验修补 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_ExperienceRepair</defName>
+    <label>experience repair</label>
+    <description>When equipment is damaged, it consumes the user's highest-level skill experience to repair the equipment.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>MeleeEffect</li>
+      <li>BulletEffect</li>
+      <li>ApparelEffect</li>
+      <li>Repair</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Repair</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <textColor>(255,125,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.225</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index+offsetValue -->
+
+        <li Class="REE.EnchantmentFunction_ItemDamaged">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <consumeExperience>500</consumeExperience>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <effectivePointPercentage>0.95</effectivePointPercentage>
+          <restorePointPercentage>0.1</restorePointPercentage>
+          <isDisposable>false</isDisposable>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+</Defs>

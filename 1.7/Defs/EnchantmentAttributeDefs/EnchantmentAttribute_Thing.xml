@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 耐久 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Unbreaking</defName>
+    <label>unbreaking</label>
+    <description>This enchantment increases the maximum hit points of buildings and items.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>ApparelEffect</li>
+      <li>BuildingEffect</li>
+      <li>Unbreaking</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Unbreaking</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <wealth>10</wealth>
+    <enchantmentCommonality>1</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_Added">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <restorePointPercentage>1</restorePointPercentage>
+        </li>
+      </EnchantmentFunctions>
+
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MaxHitPoints</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.5</defaultPercentage>
+          <defaultPercentageAG>0.5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+  <!-- 神化 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Apotheosis</defName>
+    <label>apotheosis</label>
+    <description>This is an extremely unique enchantment. After enchanting an object, it will increase the level of all other enchantments once.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>ApparelEffect</li>
+      <li>BuildingEffect</li>
+      <li>Apotheosis</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Apotheosis</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <textColor>(255,125,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.08</enchantmentCommonality>
+    <returnValuePerLevel>5</returnValuePerLevel>
+    <additionalJadeCost>8</additionalJadeCost>
+    <additionalLevelCost>8</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_Added">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <levelUpAllEnchantment>1</levelUpAllEnchantment>
+          <destroyAfterUse>true</destroyAfterUse>
+          <addEnchantmentAttributeDefs>
+            <li>
+              <def>REE_ApotheosisCurse</def>
+              <level>1</level>
+            </li>
+          </addEnchantmentAttributeDefs>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 华彩 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Splendor</defName>
+    <label>splendor</label>
+    <description>This enchantment makes the object more radiant, thereby increasing its beauty by 50.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>ApparelEffect</li>
+      <li>BuildingEffect</li>
+      <li>Beauty</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Beauty</li>
+    </conflictTags>
+    <Maxlevel>1</Maxlevel>
+    <wealth>10</wealth>
+    <expensiveness>0</expensiveness>
+    <enchantmentCommonality>0.55</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>Beauty</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>50</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 抗火 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_FireResistance</defName>
+    <label>fire resistance</label>
+    <description>Enchanted items, apparel or buildings with this enchantment will have significantly reduced flammability, making them more resistant to fire.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>ApparelEffect</li>
+      <li>BuildingEffect</li>
+      <li>FireResistance</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>FireResistance</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <wealth>5</wealth>
+    <expensiveness>0</expensiveness>
+    <enchantmentCommonality>0.5</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>Flammability</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.5</defaultPercentage>
+          <defaultPercentageAG>-0.5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 轻盈 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Lightweight</defName>
+    <label>lightweight</label>
+    <description>Equipping a weapon with this enchantment will increase movement speed.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>ApparelEffect</li>
+      <li>Equipment</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Equipment</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.65</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>MoveSpeed</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.5</defaultPercentage>
+          <defaultPercentageAG>0.3</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>EquipDelay</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.3</defaultPercentage>
+          <defaultPercentageAG>-0.1</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+</Defs>

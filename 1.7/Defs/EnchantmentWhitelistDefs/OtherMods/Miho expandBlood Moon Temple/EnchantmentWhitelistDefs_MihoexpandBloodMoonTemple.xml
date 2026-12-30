@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MCW_ModPackageId</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ModPackageId</whitelistType>
+    <typeString>supermelee.sword</typeString>
+  </REE.EnchantmentWhitelistDef>
+  
+</Defs>

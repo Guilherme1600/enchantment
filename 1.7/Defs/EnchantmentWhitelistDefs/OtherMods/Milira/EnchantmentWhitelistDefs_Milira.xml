@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_Milira_ThingDefName</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>Milira_TwoHandSword</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+
+</Defs>

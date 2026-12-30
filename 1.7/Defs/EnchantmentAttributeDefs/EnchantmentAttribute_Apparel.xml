@@ -1,0 +1,1178 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 保护 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Protect</defName>
+    <label>protect</label>
+    <description>All damage taken is reduced by a percentage, with the defensive effect increasing as the level rises.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Protect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Protect</li>
+    </conflictTags>
+    <Maxlevel>4</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_Armor">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.4</index>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 爆反 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_ReactiveArmor</defName>
+    <label>reactive armor</label>
+    <description>All damage taken is reduced by a percentage. The effect is stronger, but it will cause an explosion that doesn't affect oneself. The defensive effect increases with level.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Protect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Protect</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>2</Maxlevel>
+    <textColor>(255,125,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.2</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>10</additionalJadeCost>
+    <additionalLevelCost>2</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_Armor">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>2</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.5</index>
+          <explosionDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_medium</soundExplode>
+              <damageDef>Bomb</damageDef>
+              <damageAmountBase>5</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+              <explosionRadius>1</explosionRadius>
+              <screenShakeFactor>0.5</screenShakeFactor>
+            </li>
+          </explosionDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <explosionRadiusAG>0.5</explosionRadiusAG>
+          <removeCenter>true</removeCenter>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 锐器保护 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Protect_Sharp</defName>
+    <label>sharp protect</label>
+    <description>Provides a percentage reduction against sharp damage, but has no effect against other types of damage.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>TargetedProtect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>TargetedProtect</li>
+    </conflictTags>
+    <Maxlevel>4</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_Armor">
+          <damageArmorCategoryDefs>
+            <li>Sharp</li>
+          </damageArmorCategoryDefs>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.3</index>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 钝器保护 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Protect_Blunt</defName>
+    <label>blunt protect</label>
+    <description>Provides a percentage reduction against blunt damage, but has no effect against other types of damage.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>TargetedProtect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>TargetedProtect</li>
+    </conflictTags>
+    <Maxlevel>4</Maxlevel>
+
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_Armor">
+          <damageArmorCategoryDefs>
+            <li>Blunt</li>
+          </damageArmorCategoryDefs>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.3</index>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 热能保护 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Protect_Heat</defName>
+    <label>heat protect</label>
+    <description>Provides a percentage reduction against heat damage, but has no effect against other types of damage.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>TargetedProtect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>TargetedProtect</li>
+    </conflictTags>
+    <Maxlevel>4</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index -->
+        <li Class="REE.EnchantmentFunction_Armor">
+          <damageArmorCategoryDefs>
+            <li>Heat</li>
+          </damageArmorCategoryDefs>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.3</index>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 爆炸保护 -->
+  <!-- <REE.EnchantmentAttributeDef>
+    <defName>REE_Protect_Explosion</defName>
+    <label>explosion protect</label>
+    <description>explosion protect</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>ApparelEffect</li>
+      <li>TargetedProtect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>TargetedProtect</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <li Class="REE.EnchantmentFunction_Armor">
+          <isExplosive>true</isExplosive>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>1</defaultPercentageAG>
+          <useIndexRelated>true</useIndexRelated>
+          <index>0.3</index>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef> -->
+
+
+  <!-- 火焰荆棘 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Thorn_Flame</defName>
+    <label>flame thorn</label>
+    <description>Each time damage is taken, the attacker is struck by a flame Damage counterattack, the power of which scales with the user's level and the amount of damage received.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Thorn</li>
+      <li>BuildingEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Thorn</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.5</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+         
+        <li Class="REE.EnchantmentFunction_ReflectDamage">
+          <level>1</level>
+          <triggerChance>0.35</triggerChance>
+          <triggerChanceAutomaticGrowth>0.20</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageImprovePerDamageAG>0.02</damageImprovePerDamageAG>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <damageMax>99</damageMax>
+          <reflectDamageDatas>
+            <li>
+              <damageDef>Flame</damageDef>
+              <damageAmountBase>1</damageAmountBase>
+              <armorPenetrationBase>0.2</armorPenetrationBase>
+            </li>
+          </reflectDamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 锐伤荆棘 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Thorn_Sharp</defName>
+    <label>sharp thorn</label>
+    <description>Each time damage is taken, the attacker is struck by a sharp Damage counterattack, the power of which scales with the user's level and the amount of damage received.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Thorn</li>
+      <li>BuildingEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Thorn</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <li Class="REE.EnchantmentFunction_ReflectDamage">
+          <level>1</level>
+          <triggerChance>0.5</triggerChance>
+          <triggerChanceAutomaticGrowth>0.25</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageImprovePerDamageAG>0.02</damageImprovePerDamageAG>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <damageMax>99</damageMax>
+          <reflectDamageDatas>
+            <li>
+              <damageDef>Stab</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>1.2</armorPenetrationBase>
+            </li>
+          </reflectDamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 钝伤荆棘 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Thorn_Blunt</defName>
+    <label>blunt thorn</label>
+    <description>Each time damage is taken, the attacker is struck by a blunt Damage counterattack, the power of which scales with the user's level and the amount of damage received.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Thorn</li>
+      <li>BuildingEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Thorn</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <li Class="REE.EnchantmentFunction_ReflectDamage">
+          <level>1</level>
+          <triggerChance>0.5</triggerChance>
+          <triggerChanceAutomaticGrowth>0.25</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageImprovePerDamageAG>0.02</damageImprovePerDamageAG>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <damageMax>99</damageMax>
+          <reflectDamageDatas>
+            <li>
+              <damageDef>Blunt</damageDef>
+              <damageAmountBase>5</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+            </li>
+          </reflectDamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- EMP荆棘 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Thorn_EMP</defName>
+    <label>EMP thorn</label>
+    <description>Each time damage is taken, the attacker is struck by a EMP Damage counterattack, the power of which scales with the user's level and the amount of damage received.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Thorn</li>
+      <li>BuildingEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Thorn</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.5</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <li Class="REE.EnchantmentFunction_ReflectDamage">
+          <level>1</level>
+          <triggerChance>0.5</triggerChance>
+          <triggerChanceAutomaticGrowth>0.25</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <damageImprovePerDamage>0.15</damageImprovePerDamage>
+          <damageImprovePerDamageAG>0.03</damageImprovePerDamageAG>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <damageMax>99</damageMax>
+          <radiusMax>3</radiusMax>
+          <reflectDamageDatas>
+            <li>
+              <damageDef>EMP</damageDef>
+              <damageAmountBase>15</damageAmountBase>
+              <armorPenetrationBase>1</armorPenetrationBase>
+              <explosionRadius>0.5</explosionRadius>
+            </li>
+          </reflectDamageDatas>
+          <damageAmountAG>5</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+          <explosionRadiusAG>0.25</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 爆炸荆棘 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Thorn_Bomb</defName>
+    <label>bomb thorn</label>
+    <description>Each time damage is taken, the attacker is struck by a bomb Damage counterattack, the power of which scales with the user's level and the amount of damage received.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Thorn</li>
+      <li>BuildingEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Thorn</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.5</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <li Class="REE.EnchantmentFunction_ReflectDamage">
+          <level>1</level>
+          <triggerChance>0.5</triggerChance>
+          <triggerChanceAutomaticGrowth>0.25</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <damageImprovePerDamage>0.15</damageImprovePerDamage>
+          <damageImprovePerDamageAG>0.03</damageImprovePerDamageAG>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <damageMax>99</damageMax>
+          <radiusMax>3.5</radiusMax>
+          <reflectDamageDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>Bomb</damageDef>
+              <damageAmountBase>5</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+              <explosionRadius>0.5</explosionRadius>
+            </li>
+          </reflectDamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+          <explosionRadiusAG>0.25</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 寒霜荆棘 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Thorn_Frozen</defName>
+    <label>frozen thorn</label>
+    <description>Each time damage is taken, the attacker is struck by a frozen Damage counterattack, the power of which scales with the user's level and the amount of damage received.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Thorn</li>
+      <li>BuildingEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Thorn</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.5</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <li Class="REE.EnchantmentFunction_ReflectDamage">
+          <level>1</level>
+          <triggerChance>0.5</triggerChance>
+          <triggerChanceAutomaticGrowth>0.25</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageImprovePerDamageAG>0.03</damageImprovePerDamageAG>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <damageMax>99</damageMax>
+          <radiusMax>3.5</radiusMax>
+          <reflectDamageDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>REE_FrozenExplosion</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>2</armorPenetrationBase>
+              <screenShakeFactor>0.2</screenShakeFactor>
+              <explosionRadius>0.5</explosionRadius>
+            </li>
+          </reflectDamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+          <explosionRadiusAG>0.25</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 电荷荆棘 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Thorn_Charge</defName>
+    <label>thunder thorn</label>
+    <description>Each time damage is taken, the attacker is struck by a charge Damage counterattack. if they reach a threshold, can cause lightning strikes, the power of which scales with the user's level and the amount of damage received.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Thorn</li>
+      <li>BuildingEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Thorn</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>3</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.2</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>10</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值-->
+        <li Class="REE.EnchantmentFunction_ReflectDamage">
+          <level>1</level>
+          <triggerChance>0.3</triggerChance>
+          <triggerChanceAutomaticGrowth>0.20</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <damageImprovePerDamage>0.01</damageImprovePerDamage>
+          <damageImprovePerDamageAG>0.02</damageImprovePerDamageAG>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <damageMax>20</damageMax>
+          <reflectDamageDatas>
+            <li>
+              <damageDef>REE_ChargeAttachment</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+            </li>
+          </reflectDamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+
+  <!-- 治愈 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Cure</defName>
+    <label>cure</label>
+    <description>Wearing armor with this enchantment will significantly increase the wearer's wound healing speed</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Equipment</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Equipment</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.225</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>InjuryHealingFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>4</defaultPercentage>
+          <defaultPercentageAG>2</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+  <!-- 护盾强化 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_ShieldBoost</defName>
+    <label>shield boost</label>
+    <description>Wearing armor with this enchantment will significantly increase the wearer's energy shield maximum capacity and recharge rate, providing superior protection against incoming fire.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Equipment</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Equipment</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.225</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>EnergyShieldEnergyMax</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.5</defaultPercentage>
+          <defaultPercentageAG>0.5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>EnergyShieldRechargeRate</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.5</defaultPercentage>
+          <defaultPercentageAG>0.5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+  <!-- 农神 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Gardener</defName>
+    <label>gardener</label>
+    <description>Wearing helmets and hats with this enchantment significantly increases harvest quantity.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelHeadEffect</li>
+      <li>Helmet</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Helmet</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <enchantmentCommonality>0.55</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>PlantHarvestYield</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.5</defaultPercentage>
+          <defaultPercentageAG>0.5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+ 
+
+
+  <!-- 扩展天线 -->
+  <REE.EnchantmentAttributeDef  MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>REE_ExtendedAntenna</defName>
+    <label>axtended antenna</label>
+    <description>This enchantment increases the bandwidth capacity of helmets and hats, allowing the mechanitor to control more mechanoids.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelHeadEffect</li>
+      <li>Helmet</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Helmet</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.325</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MechBandwidth</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.5</defaultPercentage>
+          <defaultPercentageAG>0.5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 海之眷顾 -->
+  <REE.EnchantmentAttributeDef  MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>REE_LuckOfTheSea</defName>
+    <label>luck of the sea</label>
+    <description>While wearing gear with this enchantment, fishing speed and yield are increased.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Fishing</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Fishing</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>FishingSpeed</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>0.5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>FishingYield</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.25</defaultPercentage>
+          <defaultPercentageAG>0.25</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+  <!-- 钢铁意志 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_IronWill</defName>
+    <label>iron will</label>
+    <description>This enchantment grants the wearer an iron will. Rest fall rate is reduced, and the mental break threshold is significantly lowered, making them more resilient in the face of adversity.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelHeadEffect</li>
+      <li>Psychology</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Psychology</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <expensiveness>2</expensiveness>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <wealth>70</wealth>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MentalBreakThreshold</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.1</defaultPercentage>
+          <defaultPercentageAG>-0.03</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>RestFallRateFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.1</defaultPercentage>
+          <defaultPercentageAG>-0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>JoyFallRateFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.1</defaultPercentage>
+          <defaultPercentageAG>-0.03</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+  <!-- 灵巧 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Dexterity</defName>
+    <label>dexterity</label>
+    <description>While wearing gear with this enchantment, all work speeds are increased.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelHeadEffect</li>
+      <li>Work</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Work</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentCommonality>0.65</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>WorkSpeedGlobal</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 掠影（增加近战闪避率） -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_FleetingShadow</defName>
+    <label>fleeting shadow</label>
+    <description>While wearing armor with this enchantment, the wearer's melee dodge chance is significantly increased. The effect grows with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Evasion</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Evasion</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.2</enchantmentCommonality>
+    <returnValuePerLevel>2</returnValuePerLevel>
+    <additionalJadeCost>2</additionalJadeCost>
+    <additionalLevelCost>2</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>MeleeDodgeChance</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.1</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 真空耐受 -->
+  <REE.EnchantmentAttributeDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>REE_VacuumResistance</defName>
+    <label>vacuum resistance</label>
+    <description>Increases vacuum resistance, reducing the negative effects of exposure to the vacuum of space.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>VacuumResistance</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>VacuumResistance</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <enchantmentCommonality>0.5</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>VacuumResistance</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.3</defaultPercentage>
+          <defaultPercentageAG>0.2</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 智慧 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Wisdom</defName>
+    <label>wisdom</label>
+    <description>Wearing helmets and hats with this enchantment increases the wearer's research speed and skill experience gain.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelHeadEffect</li>
+      <li>Research</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Research</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.7</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <!-- Normal 乘算，乘数 = 1 + defaultPercentage + defaultPercentageAG*(Level-1)：
+             L1=1.2 / L2=1.3 / L3=1.4，即每级提升研究速度 20%/30%/40% -->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>ResearchSpeed</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>GlobalLearningFactor</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.15</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 矿工 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Miner</defName>
+    <label>miner</label>
+    <description>Wearing apparel with this enchantment increases the wearer's mining speed, deep drilling speed and mining yield.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Miner</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Miner</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <enchantmentCommonality>0.7</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <!-- Normal 乘算，乘数 = 1 + defaultPercentage + defaultPercentageAG*(Level-1)： -->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MiningSpeed</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>DeepDrillingSpeed</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MiningYield</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.1</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 健谈 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_Orator</defName>
+    <label>orator</label>
+    <description>Wearing apparel with this enchantment increases the wearer's negotiation ability, trade price improvement and social impact.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelEffect</li>
+      <li>Speaker</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Speaker</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <!-- Normal 乘算，乘数 = 1 + defaultPercentage + defaultPercentageAG*(Level-1)：-->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>NegotiationAbility</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.05</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>TradePriceImprovement</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.05</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>SocialImpact</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.05</defaultPercentage>
+          <defaultPercentageAG>0.05</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 灵质（乘算心灵敏感度与心灵熵消散速率，加算心灵熵上限） -->
+  <!-- 需要Royalty或Biotech：两个心灵熵stat仅在对应DLC下可用 -->
+  <REE.EnchantmentAttributeDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
+    <defName>REE_Essence</defName>
+    <label>essence</label>
+    <description>Wearing helmets and hats with this enchantment multiplies the wearer's psychic sensitivity and psychic entropy recovery rate, and increases the psychic entropy limit. The effect grows with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelHeadEffect</li>
+      <li>Psychic</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Psychic</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <enchantmentCommonality>0.45</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <!-- Normal 乘算：乘数 = 1 + defaultPercentage + defaultPercentageAG*(Level-1)
+             灵质 L1=×1.15 / L2=×1.25 心灵敏感度 -->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>PsychicSensitivity</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.15</defaultPercentage>
+          <defaultPercentageAG>0.10</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <!-- Offset 加算：数值 = defaultPercentage + defaultPercentageAG*(Level-1)
+             灵质 L1=+5 / L2=+10 心灵熵上限 -->
+        <li Class="REE.EnchantmentStatModifier_Offset">
+          <statDef>PsychicEntropyMax</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>5</defaultPercentage>
+          <defaultPercentageAG>5</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <!-- Normal 乘算：灵质 L1=×1.15 / L2=×1.25 心灵熵消散速率 -->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>PsychicEntropyRecoveryRate</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.15</defaultPercentage>
+          <defaultPercentageAG>0.10</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 滞灵（乘算降低心灵敏感度，与灵质相反；纯Core stat，无DLC限制） -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_SluggishEssence</defName>
+    <label>sluggish essence</label>
+    <description>Wearing helmets and hats with this enchantment reduces the wearer's psychic sensitivity, weakening the psychic effects on them. The effect grows with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>ApparelHeadEffect</li>
+      <li>Psychic</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>Psychic</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <enchantmentCommonality>0.45</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentStatModifiers>
+        <!-- Normal 乘算：乘数 = 1 + defaultPercentage + defaultPercentageAG*(Level-1)
+             滞灵 L1=×0.85 / L2=×0.75 心灵敏感度 -->
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>PsychicSensitivity</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>-0.2</defaultPercentage>
+          <defaultPercentageAG>-0.20</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+</Defs>

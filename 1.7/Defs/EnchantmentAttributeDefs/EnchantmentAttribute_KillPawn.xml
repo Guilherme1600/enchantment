@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 机械拆解 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_MechDismantler</defName>
+    <label>mech dismantler</label>
+    <description>When defeating a mechanical target, there is a chance to produce Industrial component and steel. The quantity and probability increase with level.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>KillEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>KillEffect</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_KillPawn为击杀目标后应用的功能，可以增加额外掉落物品 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:DropThingsIncreasePerMarketValueFactorAG每级增长市场价值掉落倍率 -->
+        <li Class="REE.EnchantmentFunction_KillPawn">
+          <level>3</level>
+          <triggerChance>0.4</triggerChance>
+          <triggerChanceAutomaticGrowth>0.1</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <isHumanlike>false</isHumanlike>
+          <isAnomalyEntity>false</isAnomalyEntity>
+          <isAnimal>false</isAnimal>
+          <!-- <DropThingsIncreasePerMarketValueFactor>0.003</DropThingsIncreasePerMarketValueFactor>
+          <DropThingsIncreasePerMarketValueFactorAG>0.003</DropThingsIncreasePerMarketValueFactorAG> -->
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <dropThings>
+            <li>ComponentIndustrial</li>
+            <li>Steel</li>
+          </dropThings>
+          <baseDropQuantity>1</baseDropQuantity>
+          <DropThingsAG>1</DropThingsAG>
+          <MaxDropQuantity>75</MaxDropQuantity>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+  <!-- 实体杀手 -->
+  <REE.EnchantmentAttributeDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>REE_EntitySlayer</defName>
+    <label>entity slayer</label>
+    <description>Attacks deal additional damage to dark entities. Defeating a target has a chance to yield bio ferrite, with the quantity and probability increasing with level.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>KillEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>KillEffect</li>
+      <li>IncreasedPower</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.4</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>2</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_KillPawn为击杀目标后应用的功能，可以增加额外掉落物品 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:DropThingsIncreasePerMarketValueFactorAG每级增长市场价值掉落倍率 -->
+        <li Class="REE.EnchantmentFunction_KillPawn">
+          <level>3</level>
+          <triggerChance>0.5</triggerChance>
+          <triggerChanceAutomaticGrowth>0.1</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <isHumanlike>false</isHumanlike>
+          <isMechanoid>false</isMechanoid>
+          <isAnomalyEntity>true</isAnomalyEntity>
+          <isAnimal>false</isAnimal>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <dropThings>
+            <li>Bioferrite</li>
+            <li>Filth_GrayFlesh</li>
+          </dropThings>
+          <baseDropQuantity>5</baseDropQuantity>
+          <DropThingsAG>1</DropThingsAG>
+          <MaxDropQuantity>75</MaxDropQuantity>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_ProjectileDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <isHumanlike>false</isHumanlike>
+          <isMechanoid>false</isMechanoid>
+          <isAnomalyEntity>true</isAnomalyEntity>
+          <isAnimal>false</isAnimal>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <isBuilding>false</isBuilding>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.25</defaultPercentage>
+          <defaultPercentageAG>0.25</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_MeleeDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <isHumanlike>false</isHumanlike>
+          <isMechanoid>false</isMechanoid>
+          <isAnomalyEntity>true</isAnomalyEntity>
+          <isAnimal>false</isAnimal>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <isBuilding>false</isBuilding>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.25</defaultPercentage>
+          <defaultPercentageAG>0.25</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+  <!-- 爆发四散 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_ExplodedPieces</defName>
+    <label>exploded pieces</label>
+    <description>When defeating a target, there is a chance to trigger an explosion that deals damage to surrounding enemies. The trigger probability and explosion power increase with level.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>KillEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>KillEffect</li>
+    </conflictTags>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <Maxlevel>3</Maxlevel>
+    <expensiveness>2</expensiveness>
+    <textColor>(255,125,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.4</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>2</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_KillPawn为击杀目标后应用的功能，可以增加额外掉落物品 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:DropThingsIncreasePerMarketValueFactorAG每级增长市场价值掉落倍率 -->
+        <li Class="REE.EnchantmentFunction_KillPawn">
+          <level>3</level>
+          <triggerChance>0.4</triggerChance>
+          <triggerChanceAutomaticGrowth>0.15</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <projectileDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>Bomb</damageDef>
+              <damageAmountBase>8</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+              <explosionRadius>2</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>2</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0.5</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 精神力汲取 -->
+  <REE.EnchantmentAttributeDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>REE_PsychicDrain</defName>
+    <label>psychic drain</label>
+    <description>When defeating a target, restore a certain amount of psychic energy. The recovery increases with level.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>KillEffect</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>KillEffect</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.3</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>2</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <li Class="REE.EnchantmentFunction_KillPawn">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <psychicEnergyRecovery>0.2</psychicEnergyRecovery>
+          <psychicEnergyRecoveryAG>0.1</psychicEnergyRecoveryAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+</Defs>

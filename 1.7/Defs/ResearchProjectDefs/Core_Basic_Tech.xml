@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ResearchTabDef>
+		<defName>EnchantmentResearchTab</defName>
+		<label>enchantment</label>
+		<generalDescription>Enchantment is an ancient and mysterious discipline. Through this technology, colonists can transform their acquired skills and jade into enchantment incantations, inscribing them onto equipment and items to obtain greater power.</generalDescription>
+	</ResearchTabDef>
+
+	<ResearchProjectDef>
+		<defName>REE_Research_EnchantmentTable</defName>
+		<label>enchantment table</label>
+		<description>A mystical table that allows you to imbue equipment with magical enchantments by sacrificing skill levels.</description>
+		<baseCost>800</baseCost>
+		<techLevel>Medieval</techLevel>
+		<prerequisites>
+			<li>Smithing</li>
+		</prerequisites>
+		<tab>EnchantmentResearchTab</tab>
+		<researchViewX>0</researchViewX>
+		<researchViewY>2</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>REE_Research_Erudite</defName>
+		<label>knowledge: erudite</label>
+		<description>Decipher the hidden knowledge within ancient enchantment scrolls, expanding the range of perceptible magical properties. The upper limit of enchantments available for selection increases by 2 each time enchantment is performed.</description>
+		<baseCost>600</baseCost>
+		<techLevel>Medieval</techLevel>
+		<prerequisites>
+			<li>REE_Research_EnchantmentTable</li>
+		</prerequisites>
+		<tab>EnchantmentResearchTab</tab>
+		<researchViewX>1</researchViewX>
+		<researchViewY>0.5</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>REE_Research_ThrottleLevel</defName>
+		<label>knowledge: throttle level</label>
+		<description>Conduct in-depth research into efficient energy utilization methods. By precisely controlling the skill extraction process, maximally preserve the user's skill foundation, reducing the level cost of each enchantment by 2 point.</description>
+		<baseCost>600</baseCost>
+		<techLevel>Medieval</techLevel>
+		<prerequisites>
+			<li>REE_Research_EnchantmentTable</li>
+		</prerequisites>
+		<tab>EnchantmentResearchTab</tab>
+		<researchViewX>1</researchViewX>
+		<researchViewY>1</researchViewY>
+	</ResearchProjectDef>
+
+
+	<ResearchProjectDef>
+		<defName>REE_Research_SpiritResonance</defName>
+		<label>knowledge: spirit resonance</label>
+		<description>Through refined enchantment craftsmanship, there is a higher chance to acquire additional incantations during the enchanting process.</description>
+		<baseCost>800</baseCost>
+		<techLevel>Medieval</techLevel>
+		<prerequisites>
+			<li>REE_Research_ThrottleLevel</li>
+		</prerequisites>
+		<tab>EnchantmentResearchTab</tab>
+		<researchViewX>2</researchViewX>
+		<researchViewY>1</researchViewY>
+	</ResearchProjectDef>
+
+
+	<ResearchProjectDef>
+		<defName>REE_Research_Book</defName>
+		<label>enchanted book</label>
+		<description>The technique of writing magical spells in a book allows enchantments to no longer be limited to the item itself.</description>
+		<baseCost>800</baseCost>
+		<techLevel>Medieval</techLevel>
+		<prerequisites>
+			<li>REE_Research_EnchantmentTable</li>
+		</prerequisites>
+		<tab>EnchantmentResearchTab</tab>
+		<researchViewX>1</researchViewX>
+		<researchViewY>2.5</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>REE_Research_ExperienceBook</defName>
+		<label>experience book</label>
+		<description>A mystical book that absorbs and stores skill experience. Use it to drain levels from pawns or transfer stored levels to enchantment buildings.</description>
+		<baseCost>800</baseCost>
+		<techLevel>Medieval</techLevel>
+		<prerequisites>
+			<li>REE_Research_EnchantmentTable</li>
+		</prerequisites>
+		<tab>EnchantmentResearchTab</tab>
+		<researchViewX>1</researchViewX>
+		<researchViewY>3</researchViewY>
+	</ResearchProjectDef>
+</Defs>

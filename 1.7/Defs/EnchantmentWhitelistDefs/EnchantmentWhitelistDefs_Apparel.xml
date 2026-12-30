@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <REE.EnchantmentWhitelistDef>
+        <defName>REE_EnchantmentWhitelistDef_Apparel</defName>
+        <label>enchantment whitelist def</label>
+        <whitelistType>ApparelClass</whitelistType>
+        <typeString>RimWorld.Apparel</typeString>
+      </REE.EnchantmentWhitelistDef>
+</Defs>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MoeLotl-RigorMortis_ThingDef</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>RM_LigtningStruckWoodSword</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_MoeLotl-RigorMortis_ThingDef1</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ThingDefName</whitelistType>
+    <typeString>RM_PeachWoodSword</typeString>
+    <enchantmentTags>
+      <li>MeleeEffect</li>
+    </enchantmentTags>
+  </REE.EnchantmentWhitelistDef>
+</Defs>

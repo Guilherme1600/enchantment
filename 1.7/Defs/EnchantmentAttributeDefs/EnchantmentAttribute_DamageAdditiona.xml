@@ -1,0 +1,985 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 火焰附加 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_FlameAspect</defName>
+    <label>flame aspect</label>
+    <description>When bullets or melee attacks hit a target, there is a chance to inflict additional flame damage. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动
+        增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.2</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.05</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <projectileDatas>
+            <li>
+              <damageDef>Flame</damageDef>
+              <damageAmountBase>1</damageAmountBase>
+              <armorPenetrationBase>0.1</armorPenetrationBase>
+              <explosionRadius>0</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0</explosionRadiusAG>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>5</level>
+          <triggerChance>0.25</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.05</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <DamageDatas>
+            <li>
+              <damageDef>Flame</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+            </li>
+          </DamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+  <!-- 电荷附加 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_ChargeAttachment</defName>
+    <label>thunder aspect</label>
+    <description>When bullets or melee attacks hit a target, there is a chance to inflict attached charges, if they reach a threshold, can cause lightning strikes. The trigger probability increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <expensiveness>2</expensiveness>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.3</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>8</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.45</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <projectileDatas>
+            <li>
+              <damageDef>REE_ChargeAttachment</damageDef>
+              <damageAmountBase>4</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+              <explosionRadius>0</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0</explosionRadiusAG>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>5</level>
+          <triggerChance>0.55</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <DamageDatas>
+            <li>
+              <damageDef>REE_ChargeAttachment</damageDef>
+              <damageAmountBase>5</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+            </li>
+          </DamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+
+
+  <!-- 锋利附加 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_SharpAspect</defName>
+    <label>sharp aspect</label>
+    <description>When bullets or melee attacks hit a target, there is a chance to inflict additional sharp damage. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.3</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <projectileDatas>
+            <li>
+              <damageDef>Stab</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>1.2</armorPenetrationBase>
+              <explosionRadius>0</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+          <explosionRadiusAG>0</explosionRadiusAG>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>5</level>
+          <triggerChance>0.4</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <DamageDatas>
+            <li>
+              <damageDef>Stab</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>1.2</armorPenetrationBase>
+            </li>
+          </DamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+  <!-- 钝器附加 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_BluntAspect</defName>
+    <label>blunt aspect</label>
+    <description>When bullets or melee attacks hit a target, there is a chance to inflict additional blunt damage. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.3</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <projectileDatas>
+            <li>
+              <damageDef>Blunt</damageDef>
+              <damageAmountBase>5</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+              <explosionRadius>0</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+          <explosionRadiusAG>0</explosionRadiusAG>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>5</level>
+          <triggerChance>0.4</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <DamageDatas>
+            <li>
+              <damageDef>Blunt</damageDef>
+              <damageAmountBase>5</damageAmountBase>
+              <armorPenetrationBase>0.4</armorPenetrationBase>
+            </li>
+          </DamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- EMP附加 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_EMPAspect</defName>
+    <label>EMP aspect</label>
+    <description>When bullets or melee attacks hit a target, there is a chance to inflict additional EMP damage. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.3</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <projectileDatas>
+            <li>
+              <damageDef>EMP</damageDef>
+              <damageAmountBase>15</damageAmountBase>
+              <armorPenetrationBase>1</armorPenetrationBase>
+              <explosionRadius>0</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>5</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+          <explosionRadiusAG>0</explosionRadiusAG>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>5</level>
+          <triggerChance>0.4</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <DamageDatas>
+            <li>
+              <damageDef>EMP</damageDef>
+              <damageAmountBase>15</damageAmountBase>
+              <armorPenetrationBase>0.4</armorPenetrationBase>
+            </li>
+          </DamageDatas>
+          <damageAmountAG>5</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 爆炸爆炸 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_BombExplosion</defName>
+    <label>bullet bomb explosion</label>
+    <description>When bullets attacks hit a target, there is a chance to inflict additional small explosion. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>ExplosionDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>ExplosionDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentCommonality>0.8</enchantmentCommonality>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.05</triggerChance>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.025</triggerChanceAutomaticGrowth>
+          <radiusImprovePerDamage>0.04</radiusImprovePerDamage>
+          <damageImprovePerDamage>0.03</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <radiusMax>8</radiusMax>
+          <projectileDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>Bomb</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+              <explosionRadius>0.5</explosionRadius>
+              <screenShakeFactor>0.3</screenShakeFactor>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0.1</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 燃烧爆炸 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_IncendiaryExplosion</defName>
+    <label>bullet incendiary explosion</label>
+    <description>When bullets attacks hit a target, there is a chance to inflict additional incendiary explosion. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>ExplosionDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>ExplosionDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentCommonality>0.4</enchantmentCommonality>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.05</triggerChance>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.025</triggerChanceAutomaticGrowth>
+          <radiusImprovePerDamage>0.025</radiusImprovePerDamage>
+          <damageImprovePerDamage>0.03</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <radiusMax>5</radiusMax>
+          <projectileDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>Flame</damageDef>
+              <damageAmountBase>2</damageAmountBase>
+              <armorPenetrationBase>0.3</armorPenetrationBase>
+              <explosionRadius>0.5</explosionRadius>
+              <preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+              <preExplosionSpawnChance>0.6</preExplosionSpawnChance>
+              <ai_IsIncendiary>true</ai_IsIncendiary>
+              <screenShakeFactor>0.3</screenShakeFactor>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0.1</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- emp爆炸 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_EMPExplosion</defName>
+    <label>bullet EMP explosion</label>
+    <description>When bullets attacks hit a target, there is a chance to inflict additional EMP explosion. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>ExplosionDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>ExplosionDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.05</triggerChance>
+          <chanceImprovePerDamage>0.03</chanceImprovePerDamage>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.025</triggerChanceAutomaticGrowth>
+          <radiusImprovePerDamage>0.04</radiusImprovePerDamage>
+          <damageImprovePerDamage>0.15</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <radiusMax>8</radiusMax>
+          <projectileDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>EMP</damageDef>
+              <damageAmountBase>15</damageAmountBase>
+              <armorPenetrationBase>1</armorPenetrationBase>
+              <explosionRadius>0.5</explosionRadius>
+              <screenShakeFactor>0.3</screenShakeFactor>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>5</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0.1</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+
+  <!-- 毒雾爆炸 -->
+  <REE.EnchantmentAttributeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>REE_ToxExplosion</defName>
+    <label>bullet tox explosion</label>
+    <description>When bullets attacks hit a target, there is a chance to inflict additional tox explosion. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>ExplosionDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>ExplosionDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.05</triggerChance>
+          <chanceImprovePerDamage>0.01</chanceImprovePerDamage>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.025</triggerChanceAutomaticGrowth>
+          <radiusImprovePerDamage>0.02</radiusImprovePerDamage>
+          <damageImprovePerDamage>0.2</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <radiusMax>5</radiusMax>
+          <projectileDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>ToxGas</damageDef>
+              <damageAmountBase>8</damageAmountBase>
+              <armorPenetrationBase>1</armorPenetrationBase>
+              <explosionRadius>0.5</explosionRadius>
+              <explosionRadiusDisplayPadding>2</explosionRadiusDisplayPadding>
+              <postExplosionGasType>ToxGas</postExplosionGasType>
+              <screenShakeFactor>0.3</screenShakeFactor>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0.1</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+  <!-- 寒霜爆炸 -->
+  <REE.EnchantmentAttributeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>REE_FrozenExplosion</defName>
+    <label>bullet frozen explosion</label>
+    <description>When bullets attacks hit a target, there is a chance to inflict additional frozen explosion, can slow down enemies and cause frostbite. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>ExplosionDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>ExplosionDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentCommonality>0.6</enchantmentCommonality>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.01</triggerChance>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.025</triggerChanceAutomaticGrowth>
+          <radiusImprovePerDamage>0.05</radiusImprovePerDamage>
+          <damageImprovePerDamage>0.05</damageImprovePerDamage>
+          <damageMax>10</damageMax>
+          <radiusMax>10</radiusMax>
+          <projectileDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>REE_FrozenExplosion</damageDef>
+              <damageAmountBase>2</damageAmountBase>
+              <armorPenetrationBase>2</armorPenetrationBase>
+              <explosionRadius>0.5</explosionRadius>
+              <screenShakeFactor>0.2</screenShakeFactor>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0.1</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- 灭火爆炸 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_FireFoamExplosion</defName>
+    <label>bullet fire foam explosion</label>
+    <description>When bullets attacks hit a target, there is a chance to inflict additional fire foam explosion,can be used to extinguish fire. The trigger probability and radius increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>ExplosionDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>ExplosionDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>3</Maxlevel>
+    <enchantmentCommonality>0.5</enchantmentCommonality>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>1</level>
+          <triggerChance>0.6</triggerChance>
+          <chanceImprovePerDamage>0.03</chanceImprovePerDamage>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.025</triggerChanceAutomaticGrowth>
+          <radiusImprovePerDamage>0.07</radiusImprovePerDamage>
+          <damageMax>1000</damageMax>
+          <radiusMax>10</radiusMax>
+          <projectileDatas>
+            <li>
+              <soundExplode>REE_Explosion_Bomb_small</soundExplode>
+              <damageDef>Extinguish</damageDef>
+              <!-- damage amount is the damage def default -->
+              <explosionRadius>1</explosionRadius>
+              <postExplosionSpawnThingDef>Filth_FireFoam</postExplosionSpawnThingDef>
+              <postExplosionSpawnChance>1</postExplosionSpawnChance>
+              <postExplosionSpawnThingCount>3</postExplosionSpawnThingCount>
+              <applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+              <explosionEffect>ExtinguisherExplosion</explosionEffect>
+              <screenShakeFactor>0.3</screenShakeFactor>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>0</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0.2</explosionRadiusAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+  <!-- 麻醉附加 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_AnestheticAttachment</defName>
+    <label>anesthetic attachment</label>
+    <description>When bullets or melee attacks hit a target, there is a chance to inflict an anesthetic effect, but it will increase the weapon's cooldown time and significantly reduce the weapon's power as the level increases. The trigger probability increases with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <textColor>(255,125,0)</textColor>
+    <wealth>200</wealth>
+    <enchantmentCommonality>0.1</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>8</additionalJadeCost>
+    <additionalLevelCost>3</additionalLevelCost>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- EnchantmentFunctions内可以定义多个等级的Function,每个等级可以具有多个Function -->
+        <!-- REE.EnchantmentFunction_BulletImpact为子弹落地后调用的功能,可以定义类似子弹的数据和触发概率 -->
+        <!-- 可以使用canAutomaticGrowth=true来设定自动增长数值:伤害damageAmountAG、穿甲armorPenetrationAG、爆炸半径explosionRadiusAG -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>5</level>
+          <triggerChance>0.15</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.001</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>2</damageMax>
+          <!-- 心灵敏感度结算：最终伤害 = 基础伤害 × 该倍率 × 目标心灵敏感度，心灵敏感度为0的目标（如boss）免疫该附加伤害 -->
+          <psychicDamageScale>1</psychicDamageScale>
+          <projectileDatas>
+            <li>
+              <damageDef>REE_Anesthesia</damageDef>
+              <damageAmountBase>1</damageAmountBase>
+              <armorPenetrationBase>1.6</armorPenetrationBase>
+              <explosionRadius>0</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0</explosionRadiusAG>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>5</level>
+          <triggerChance>0.15</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.001</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>2</damageMax>
+          <!-- 心灵敏感度结算：最终伤害 = 基础伤害 × 该倍率 × 目标心灵敏感度，心灵敏感度为0的目标（如boss）免疫该附加伤害 -->
+          <psychicDamageScale>1</psychicDamageScale>
+          <DamageDatas>
+            <li>
+              <damageDef>REE_Anesthesia</damageDef>
+              <damageAmountBase>1</damageAmountBase>
+              <armorPenetrationBase>1.6</armorPenetrationBase>
+            </li>
+          </DamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+        </li>
+
+        <!--useIndexRelated=true时,乘算因数= 1/(1+defaultPercentage+(Level-1)*defaultPercentageAG)^index+offsetValue -->
+
+        <li Class="REE.EnchantmentFunction_ProjectileDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.64</defaultPercentage>
+          <defaultPercentageAG>0.3</defaultPercentageAG>
+          <offsetValue>0</offsetValue>
+          <index>2.4</index>
+          <useIndexRelated>true</useIndexRelated>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_MeleeDamage">
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>0.64</defaultPercentage>
+          <defaultPercentageAG>0.3</defaultPercentageAG>
+          <offsetValue>0</offsetValue>
+          <index>2.4</index>
+          <useIndexRelated>true</useIndexRelated>
+        </li>
+      </EnchantmentFunctions>
+      <EnchantmentStatModifiers>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>RangedWeapon_Cooldown</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+        <li Class="REE.EnchantmentStatModifier_Normal">
+          <statDef>MeleeWeapon_CooldownMultiplier</statDef>
+          <level>1</level>
+          <triggerChance>1</triggerChance>
+          <triggerChanceAutomaticGrowth>0</triggerChanceAutomaticGrowth>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <defaultPercentage>1</defaultPercentage>
+          <defaultPercentageAG>0</defaultPercentageAG>
+          <useIndexRelated>false</useIndexRelated>
+        </li>
+      </EnchantmentStatModifiers>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- ============心灵灼伤附加 PsychicBurn Attachment============ -->
+  <!-- 心灵敏感度结算：最终伤害 = 基础伤害 × psychicDamageScale × 目标心灵敏感度，敏感度越高伤害越高 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_PsychicBurnAttachment</defName>
+    <label>psychic burn attachment</label>
+    <description>When bullets or melee attacks hit a target, there is a chance to inflict additional psychic burn damage. The damage scales with the target's psychic sensitivity - the higher the sensitivity, the more damage, and targets with no psychic sensitivity are immune. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.25</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>2</additionalLevelCost>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>1</level>
+          <triggerChance>0.3</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <!-- 心灵敏感度结算：最终伤害 = 基础伤害 × 该倍率 × 目标心灵敏感度，敏感度越高伤害越高 -->
+          <psychicDamageScale>1</psychicDamageScale>
+          <projectileDatas>
+            <li>
+              <damageDef>REE_PsychicBurn</damageDef>
+              <damageAmountBase>1</damageAmountBase>
+              <armorPenetrationBase>1.5</armorPenetrationBase>
+              <explosionRadius>0</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+          <explosionRadiusAG>0</explosionRadiusAG>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>1</level>
+          <triggerChance>0.4</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.1</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <!-- 心灵敏感度结算：最终伤害 = 基础伤害 × 该倍率 × 目标心灵敏感度，敏感度越高伤害越高 -->
+          <psychicDamageScale>1</psychicDamageScale>
+          <DamageDatas>
+            <li>
+              <damageDef>REE_PsychicBurn</damageDef>
+              <damageAmountBase>1</damageAmountBase>
+              <armorPenetrationBase>1.5</armorPenetrationBase>
+            </li>
+          </DamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.1</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+
+
+  <!-- 吸血附加 -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_BloodAspect</defName>
+    <label>blood aspect</label>
+    <description>When bullets or melee attacks hit a target, the attacker gains a healing enhancement buff. The healing effect increases with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>5</Maxlevel>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <!-- 远程命中时，自身获得愈合增强Buff（不增加额外伤害） -->
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>1</level>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <selfHediffDef>REE_SpellHealing</selfHediffDef>
+          <hediffSeverity>0.2</hediffSeverity>
+          <hediffSeverityAG>0.15</hediffSeverityAG>
+        </li>
+        <!-- 近战命中时，自身获得愈合增强Buff（不增加额外伤害） -->
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>1</level>
+          <isOnlyEnemy>true</isOnlyEnemy>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <selfHediffDef>REE_SpellHealing</selfHediffDef>
+          <hediffSeverity>0.2</hediffSeverity>
+          <hediffSeverityAG>0.15</hediffSeverityAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+
+  <!-- ============弱点暴露 ExposedWeakness Aspect============ -->
+  <REE.EnchantmentAttributeDef>
+    <defName>REE_ExposedWeaknessAspect</defName>
+    <label>exposed weakness aspect</label>
+    <description>When bullets or melee attacks hit a target, there is a chance to expose the target's weakness, making them more vulnerable to damage. The trigger probability and damage increase with higher levels.</description>
+    <attributeClass>REE.EnchantmentAttribute</attributeClass>
+    <enchantmentTags>
+      <li>EnchantmentBook</li>
+      <li>BulletEffect</li>
+      <li>MeleeEffect</li>
+      <li>TurretEffect</li>
+      <li>DamageAddition</li>
+      <li>DirectDamageAddition</li>
+    </enchantmentTags>
+    <conflictTags>
+      <li>DirectDamageAddition</li>
+    </conflictTags>
+    <Maxlevel>2</Maxlevel>
+    <textColor>(235,235,0)</textColor>
+    <wealth>100</wealth>
+    <enchantmentCommonality>0.25</enchantmentCommonality>
+    <returnValuePerLevel>3</returnValuePerLevel>
+    <additionalJadeCost>5</additionalJadeCost>
+    <additionalLevelCost>2</additionalLevelCost>
+    <isPowerfulEnchantment>true</isPowerfulEnchantment>
+    <enchantmentEffects>
+      <EnchantmentFunctions>
+        <li Class="REE.EnchantmentFunction_BulletImpact">
+          <level>1</level>
+          <triggerChance>0.25</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.05</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <projectileDatas>
+            <li>
+              <damageDef>REE_ExposedWeakness</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>0.5</armorPenetrationBase>
+              <explosionRadius>0</explosionRadius>
+            </li>
+          </projectileDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+          <explosionRadiusAG>0</explosionRadiusAG>
+        </li>
+
+        <li Class="REE.EnchantmentFunction_Melee">
+          <level>1</level>
+          <triggerChance>0.35</triggerChance>
+          <canAutomaticGrowth>true</canAutomaticGrowth>
+          <triggerChanceAutomaticGrowth>0.05</triggerChanceAutomaticGrowth>
+          <chanceImprovePerDamage>0.02</chanceImprovePerDamage>
+          <damageImprovePerDamage>0.05</damageImprovePerDamage>
+          <damageMax>100</damageMax>
+          <DamageDatas>
+            <li>
+              <damageDef>REE_ExposedWeakness</damageDef>
+              <damageAmountBase>3</damageAmountBase>
+              <armorPenetrationBase>0.5</armorPenetrationBase>
+            </li>
+          </DamageDatas>
+          <damageAmountAG>1</damageAmountAG>
+          <armorPenetrationAG>0.05</armorPenetrationAG>
+        </li>
+      </EnchantmentFunctions>
+    </enchantmentEffects>
+  </REE.EnchantmentAttributeDef>
+</Defs>

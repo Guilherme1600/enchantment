@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 经验之书 -->
+<ThingDef ParentName="ResourceBase">
+  <defName>REE_ExperienceBook</defName>
+  <label>experience book</label>
+  <!-- <description>一本蕴含神秘力量的书，能够吸收和储存生物的技能经验。使用时可以从小人身上吸取技能等级，也可以将储存的等级注入附魔建筑中。</description> -->
+  <description>A mystical book that absorbs and stores skill experience. Use it to drain levels from pawns or transfer stored levels to enchantment buildings.\n\nCan be used on anyone, storing up to 10 actual levels per use.</description>
+  <healthAffectsPrice>false</healthAffectsPrice>
+  <tradeability>Buyable</tradeability>
+  <tickerType>Never</tickerType>
+  <alwaysHaulable>true</alwaysHaulable>
+  <tradeNeverStack>true</tradeNeverStack>
+  <neverMultiSelect>true</neverMultiSelect>
+  <tradeTags>
+    <li>ExoticMisc</li>
+  </tradeTags>
+  <graphicData>
+    <texPath>REE/Things/Item/ExperienceBook/ExperienceBook</texPath>
+    <graphicClass>Graphic_Single</graphicClass>
+    <drawSize>1</drawSize>
+  </graphicData>
+  <stackLimit>1</stackLimit>
+  <statBases>
+    <MarketValue>150.9</MarketValue>
+    <Mass>0.049</Mass>
+    <MaxHitPoints>100</MaxHitPoints>
+    <Flammability>0.1</Flammability>
+    <Beauty>3</Beauty>
+  </statBases>
+  <thingCategories>
+    <li>ItemsMisc</li>
+  </thingCategories>
+  <comps>
+    <!-- 可用物品组件：原版 CompUsable 的 gizmo 会先选使用者（小人），再由 CompTargetable 接续选择目标 -->
+  <li Class="CompProperties_Usable">
+    <useJob>UseItem</useJob>
+    <useLabel>use experience book</useLabel>
+    <useDuration>0</useDuration>
+    <warmupMote>Mote_ResurrectAbility</warmupMote>
+    <showUseGizmo>true</showUseGizmo>
+  </li>
+  
+  <!-- 目标选择组件 -->
+  <li Class="CompProperties_Targetable">
+    <compClass>REE.CompTargetable_ExperienceBook</compClass>
+  </li>
+  
+  <!-- 经验书效果组件（模仿 CompProperties_EnchantmentBook） -->
+  <li Class="REE.CompProperties_ExperienceBookUsable">
+    <moteDef>Mote_ResurrectFlash</moteDef>
+    <!-- 可以加其他属性，比如吸收量等 -->
+  </li>
+  
+  <!-- 经验储存组件 -->
+  <li Class="REE.CompProperties_ExperienceBook">
+    <maxStoredLevel>400</maxStoredLevel>
+    <absorptionAmount>10</absorptionAmount>
+  </li>
+
+
+  <li Class="REE.CompProperties_Graphic">
+    <compClass>REE.CompGraphic_ExperienceBook</compClass>
+    <graphicData>
+      <texPath>REE/Things/Item/ExperienceBook/ExperienceBook_ed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+      <drawOffset>(0,0.5,0)</drawOffset>
+    </graphicData>
+    <needPower>false</needPower>
+  </li>
+  </comps>
+  <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+  <allowedArchonexusCount>40</allowedArchonexusCount>
+</ThingDef>
+</Defs>

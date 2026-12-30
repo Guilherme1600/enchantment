@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_LudeonStudios</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>Author</whitelistType>
+    <typeString>Ludeon Studios</typeString>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_Verse</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>NameSpace</whitelistType>
+    <typeString>Verse</typeString>
+  </REE.EnchantmentWhitelistDef>
+
+</Defs>

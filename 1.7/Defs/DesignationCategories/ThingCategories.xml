@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <DesignationCategoryDef>
+    <defName>REE_EnchantmentBuilding</defName>
+    <label>enchantment</label>
+    <order>55</order>
+    <specialDesignatorClasses>
+      <li>Designator_Cancel</li>
+      <li>Designator_Deconstruct</li>
+      <!-- <li>REE.Designator_ChangeBaseColor</li>
+      <li>REE.Designator_ChangeHighlightColor</li> -->
+      <li>REE.Designator_GlowPalette</li>
+      <li>REE.Designator_CopyGlowEffect</li>
+      <li>REE.Designator_PasteGlowEffect</li>
+    </specialDesignatorClasses>
+  </DesignationCategoryDef>
+
+</Defs>

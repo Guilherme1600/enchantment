@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SRA_Projectile_BeamWithEffect</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SRA.Projectile_BeamWithEffect</typeString>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SRA_Projectile_MultiExplosive_Beam</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SRA.Projectile_MultiExplosive_Beam</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SRA_Projectile_MultiExplosive_NorthArcTrail</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SRA.Projectile_MultiExplosive_NorthArcTrail</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+
+  
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SRA_Projectile_MultiExplosive</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SRA.Projectile_MultiExplosive</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+  
+</Defs>

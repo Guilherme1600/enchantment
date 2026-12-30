@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_Turret</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>TurretClass</whitelistType>
+    <typeString>RimWorld.Building_Turret</typeString>
+  </REE.EnchantmentWhitelistDef>
+
+</Defs>

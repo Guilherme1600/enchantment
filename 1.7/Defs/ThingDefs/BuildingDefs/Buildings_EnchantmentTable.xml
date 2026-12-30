@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>REE_EnchantmentTable</defName>
+    <label>enchantment table</label>
+    <description>An enchantment table is a workstation that utilizes skill levels and uses emeralds as a medium to enchant objects.</description>
+    <thingClass>REE.Building_EnchantmentTable_REE</thingClass>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <statBases>
+      <WorkToBuild>7000</WorkToBuild>
+      <MaxHitPoints>520</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Mass>18</Mass>
+    </statBases>
+    <graphicData>
+      <texPath>REE/Things/Building/EnchantmentTable/EnchantmentTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(3.5,3.5)</drawSize>
+      <shadowData>
+        <volume>(3,0.5,1)</volume>
+      </shadowData>
+      <damageData>
+        <rect>(0.1,0.1,2.8,0.8)</rect>
+      </damageData>
+    </graphicData>
+    <designationCategory>REE_EnchantmentBuilding</designationCategory>
+    <thingCategories>
+      <li>BuildingsProduction</li>
+    </thingCategories>
+    <canOverlapZones>false</canOverlapZones>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <size>(3,1)</size>
+    <researchPrerequisites>
+      <li>REE_Research_EnchantmentTable</li>
+    </researchPrerequisites>
+    <costStuffCount>120</costStuffCount>
+    <costList>
+      <Jade>30</Jade>
+    </costList>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+    </stuffCategories>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <building>
+      <paintable>true</paintable>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <comps>
+
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>Bookcase</li>
+          <li>BookcaseSmall</li>
+        </linkableFacilities>
+      </li>
+
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Jades</fuelLabel>
+        <fuelGizmoLabel>Jades</fuelGizmoLabel>
+        <outOfFuelMessage>Needs jades</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>Jade</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>120</fuelCapacity>
+        <fuelMultiplier>0.8</fuelMultiplier>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>false</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+      </li>
+      <li Class="REE.CompProperties_Enchantment">
+        <enchantmentTags>
+          <li>BuildingEffect</li>
+          <li>BuildingRefuelableEffect</li>
+        </enchantmentTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+</Defs>

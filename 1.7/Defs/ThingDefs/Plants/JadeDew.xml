@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 翡翠玉露 -->
+  <ThingDef ParentName="PlantBase">
+    <defName>REE_Plant_JadeDew</defName>
+    <label>Jade Dew</label>
+    <description>A beautiful plant whose dew-like leaves gleam like jade. Once fully grown, it can be harvested to yield precious Jade.</description>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Beauty>25</Beauty>
+      <BeautyOutdoors>25</BeautyOutdoors>
+      <Flammability>0.5</Flammability>
+      <Nutrition>0.1</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>REE/Things/Plant/JadeDew/JadeDew</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <!-- 使用Item图层，与玫瑰/萱草一致：花盆(building层)上方也能正常显示 -->
+    <altitudeLayer>Item</altitudeLayer>
+    <uiIconScale>1</uiIconScale>
+    <selectable>true</selectable>
+    <fillPercent>0.20</fillPercent>
+    <pathCost>10</pathCost>
+    <plant>
+      <sowMinSkill>6</sowMinSkill>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+        <li>Decorative</li>
+      </sowTags>
+      <sowResearchPrerequisites Inherit="False">
+        <li>REE_Research_EnchantmentTable</li>
+      </sowResearchPrerequisites>
+      <mustBeWildToSow>false</mustBeWildToSow>
+      <immatureGraphicPath>REE/Things/Plant/JadeDew/JadeDew_immature</immatureGraphicPath>
+      <dieIfNoSunlight>False</dieIfNoSunlight>
+      <maxOptimalGrowthTemperature>55</maxOptimalGrowthTemperature>
+      <minOptimalGrowthTemperature>-20</minOptimalGrowthTemperature>
+      <growMinGlow>-1</growMinGlow>
+      <treeLoversCareIfChopped>false</treeLoversCareIfChopped>
+      <fertilitySensitivity>0.5</fertilitySensitivity>
+      <growDays>10</growDays>
+      <wildClusterRadius>0</wildClusterRadius>
+      <wildClusterWeight>0</wildClusterWeight>
+      <visualSizeRange>0.7~1</visualSizeRange>
+      <topWindExposure>0.02</topWindExposure>
+      <wildOrder>0</wildOrder>
+      <dieFromToxicFallout>False</dieFromToxicFallout>
+      <harvestYield>3</harvestYield>
+      <harvestAfterGrowth>0</harvestAfterGrowth>
+      <harvestedThingDef>Jade</harvestedThingDef>
+      <harvestFailable>true</harvestFailable>
+      <harvestYieldAffectedByDifficulty>true</harvestYieldAffectedByDifficulty>
+      <harvestWork>200</harvestWork>
+      <harvestTag>Standard</harvestTag>
+    </plant>
+  </ThingDef>
+</Defs>

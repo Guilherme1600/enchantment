@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <RecipeDef>
+        <defName>REE_Recipe_MakeEnchantedBook</defName>
+        <label>make enchanted book</label>
+        <description>make a book that filled with mysterious spells, capable of carrying enchantment power.</description>
+        <jobString>make enchanted book.</jobString>
+        <!-- 工作量和技能要求 -->
+        <workAmount>1000</workAmount>        <!-- 约83秒，5000 ticks / 60 ≈ 83.3秒 -->
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <workSkill>Crafting</workSkill>
+        <skillRequirements>
+            <Crafting>5</Crafting>
+        </skillRequirements>
+        <researchPrerequisites>
+            <li>REE_Research_Book</li>
+        </researchPrerequisites>
+        <!-- 视觉效果 -->
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Machining</soundWorking>
+        <!-- 材料需求 -->
+        <ingredients>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Gold</li>
+                    </thingDefs>
+                </filter>
+                <count>0.5</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Cloth</li>
+                    </thingDefs>
+                </filter>
+                <count>30</count>
+            </li>
+            <li>
+                <filter>
+                    <categories>
+                        <li>Leathers</li>
+                    </categories>
+                </filter>
+                <count>20</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Gold</li>
+                <li>Cloth</li>
+            </thingDefs>
+            <categories>
+                <li>Leathers</li>
+            </categories>
+        </fixedIngredientFilter>
+        <products>
+            <REE_EnchantmentBook>5</REE_EnchantmentBook>
+        </products>
+
+        <!-- 允许混合使用不同种类的材料 -->
+        <allowMixingIngredients>true</allowMixingIngredients>
+
+        <!-- 配方出现的工作台（以机械加工台为例）[citation:2][citation:6] -->
+        <recipeUsers>
+            <li>TableMachining</li>            <!-- 机械加工台 -->
+            <li>TableSculpting</li>
+            <li>CraftingSpot</li>            <!-- 手工加工点 -->
+        </recipeUsers>
+
+        <!-- 显示优先级（数字越小越靠前）[citation:6] -->
+        <displayPriority>100</displayPriority>
+    </RecipeDef>
+
+
+
+    <RecipeDef>
+        <defName>REE_Recipe_MakeDisenchantBook</defName>
+        <label>make disenchant book</label>
+        <description>make a book that filled with mysterious spells, capable of carrying enchantment power.</description>
+        <jobString>make enchanted book.</jobString>
+        <!-- 工作量和技能要求 -->
+        <workAmount>1000</workAmount>
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <workSkill>Crafting</workSkill>
+        <skillRequirements>
+            <Crafting>7</Crafting>
+        </skillRequirements>
+        <researchPrerequisites>
+            <li>REE_Research_Book</li>
+        </researchPrerequisites>
+        <!-- 视觉效果 -->
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Machining</soundWorking>
+        <!-- 材料需求 -->
+        <ingredients>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Gold</li>
+                    </thingDefs>
+                </filter>
+                <count>0.5</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Jade</li>
+                    </thingDefs>
+                </filter>
+                <count>5</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Cloth</li>
+                    </thingDefs>
+                </filter>
+                <count>30</count>
+            </li>
+            <li>
+                <filter>
+                    <categories>
+                        <li>Leathers</li>
+                    </categories>
+                </filter>
+                <count>20</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Gold</li>
+                <li>Jade</li>
+                <li>Cloth</li>
+            </thingDefs>
+            <categories>
+                <li>Leathers</li>
+            </categories>
+        </fixedIngredientFilter>
+        <products>
+            <REE_DisenchantBook>5</REE_DisenchantBook>
+        </products>
+
+        <!-- 允许混合使用不同种类的材料 -->
+        <allowMixingIngredients>true</allowMixingIngredients>
+
+        <!-- 配方出现的工作台（以机械加工台为例）[citation:2][citation:6] -->
+        <recipeUsers>
+            <li>TableMachining</li>            <!-- 机械加工台 -->
+            <li>TableSculpting</li>
+            <li>CraftingSpot</li>            <!-- 手工加工点 -->
+        </recipeUsers>
+
+        <!-- 显示优先级（数字越小越靠前）[citation:6] -->
+        <displayPriority>100</displayPriority>
+    </RecipeDef>
+
+
+    <RecipeDef>
+        <defName>REE_Recipe_MakeExperienceBook</defName>
+        <label>make experience book</label>
+        <description>make a book  that absorbs and stores skill experience.</description>
+        <jobString>make enchanted book.</jobString>
+        <!-- 工作量和技能要求 -->
+        <workAmount>2000</workAmount>        <!-- 约83秒，5000 ticks / 60 ≈ 83.3秒 -->
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <workSkill>Crafting</workSkill>
+        <skillRequirements>
+            <Crafting>5</Crafting>
+        </skillRequirements>
+        <researchPrerequisites>
+            <li>REE_Research_ExperienceBook</li>
+        </researchPrerequisites>
+        <!-- 视觉效果 -->
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Machining</soundWorking>
+        <!-- 材料需求 -->
+        <ingredients>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Gold</li>
+                    </thingDefs>
+                </filter>
+                <count>5</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Jade</li>
+                    </thingDefs>
+                </filter>
+                <count>75</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Cloth</li>
+                    </thingDefs>
+                </filter>
+                <count>60</count>
+            </li>
+            <li>
+                <filter>
+                    <categories>
+                        <li>Leathers</li>
+                    </categories>
+                </filter>
+                <count>20</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Gold</li>
+                <li>Jade</li>
+                <li>Cloth</li>
+            </thingDefs>
+            <categories>
+                <li>Leathers</li>
+            </categories>
+        </fixedIngredientFilter>
+        <products>
+            <REE_ExperienceBook>1</REE_ExperienceBook>
+        </products>
+
+        <!-- 允许混合使用不同种类的材料 -->
+        <allowMixingIngredients>true</allowMixingIngredients>
+
+        <!-- 配方出现的工作台（以机械加工台为例）[citation:2][citation:6] -->
+        <recipeUsers>
+            <li>TableMachining</li>            <!-- 机械加工台 -->
+            <li>TableSculpting</li>
+            <li>CraftingSpot</li>            <!-- 手工加工点 -->
+        </recipeUsers>
+
+        <!-- 显示优先级（数字越小越靠前）[citation:6] -->
+        <displayPriority>100</displayPriority>
+    </RecipeDef>
+
+    <!-- 武器附魔书 - 只能产生武器相关的附魔词条 -->
+    <RecipeDef>
+        <defName>REE_Recipe_MakeEnchantmentBook_Weapon</defName>
+        <label>make weapon enchantment book</label>
+        <description>make a specialized book infused with martial magic, capable of carrying weapon enchantments.</description>
+        <jobString>make weapon enchantment book.</jobString>
+        <workAmount>1200</workAmount>
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <workSkill>Crafting</workSkill>
+        <skillRequirements>
+            <Crafting>6</Crafting>
+        </skillRequirements>
+        <researchPrerequisites>
+            <li>REE_Research_Book</li>
+        </researchPrerequisites>
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Machining</soundWorking>
+        <ingredients>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Gold</li>
+                    </thingDefs>
+                </filter>
+                <count>1</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Cloth</li>
+                    </thingDefs>
+                </filter>
+                <count>30</count>
+            </li>
+            <li>
+                <filter>
+                    <categories>
+                        <li>Leathers</li>
+                    </categories>
+                </filter>
+                <count>20</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Gold</li>
+                <li>Cloth</li>
+            </thingDefs>
+            <categories>
+                <li>Leathers</li>
+            </categories>
+        </fixedIngredientFilter>
+        <products>
+            <REE_EnchantmentBook_Weapon>3</REE_EnchantmentBook_Weapon>
+        </products>
+        <allowMixingIngredients>true</allowMixingIngredients>
+        <recipeUsers>
+            <li>TableMachining</li>
+            <li>TableSculpting</li>
+            <li>CraftingSpot</li>
+        </recipeUsers>
+        <displayPriority>101</displayPriority>
+    </RecipeDef>
+
+    <!-- 服装附魔书 - 只能产生服装相关的附魔词条 -->
+    <RecipeDef>
+        <defName>REE_Recipe_MakeEnchantmentBook_Apparel</defName>
+        <label>make apparel enchantment book</label>
+        <description>make a specialized book infused with protective magic, capable of carrying apparel enchantments.</description>
+        <jobString>make apparel enchantment book.</jobString>
+        <workAmount>1200</workAmount>
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <workSkill>Crafting</workSkill>
+        <skillRequirements>
+            <Crafting>6</Crafting>
+        </skillRequirements>
+        <researchPrerequisites>
+            <li>REE_Research_Book</li>
+        </researchPrerequisites>
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Machining</soundWorking>
+        <ingredients>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Gold</li>
+                    </thingDefs>
+                </filter>
+                <count>1</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Cloth</li>
+                    </thingDefs>
+                </filter>
+                <count>30</count>
+            </li>
+            <li>
+                <filter>
+                    <categories>
+                        <li>Leathers</li>
+                    </categories>
+                </filter>
+                <count>20</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Gold</li>
+                <li>Cloth</li>
+            </thingDefs>
+            <categories>
+                <li>Leathers</li>
+            </categories>
+        </fixedIngredientFilter>
+        <products>
+            <REE_EnchantmentBook_Apparel>3</REE_EnchantmentBook_Apparel>
+        </products>
+        <allowMixingIngredients>true</allowMixingIngredients>
+        <recipeUsers>
+            <li>TableMachining</li>
+            <li>TableSculpting</li>
+            <li>CraftingSpot</li>
+        </recipeUsers>
+        <displayPriority>102</displayPriority>
+    </RecipeDef>
+
+    <!-- 建筑附魔书 - 只能产生建筑相关的附魔词条 -->
+    <RecipeDef>
+        <defName>REE_Recipe_MakeEnchantmentBook_Building</defName>
+        <label>make building enchantment book</label>
+        <description>make a specialized book infused with construction magic, capable of carrying building enchantments.</description>
+        <jobString>make building enchantment book.</jobString>
+        <workAmount>1200</workAmount>
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <workSkill>Crafting</workSkill>
+        <skillRequirements>
+            <Crafting>6</Crafting>
+        </skillRequirements>
+        <researchPrerequisites>
+            <li>REE_Research_Book</li>
+        </researchPrerequisites>
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Machining</soundWorking>
+        <ingredients>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Gold</li>
+                    </thingDefs>
+                </filter>
+                <count>1</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Cloth</li>
+                    </thingDefs>
+                </filter>
+                <count>30</count>
+            </li>
+            <li>
+                <filter>
+                    <categories>
+                        <li>Leathers</li>
+                    </categories>
+                </filter>
+                <count>20</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Gold</li>
+                <li>Cloth</li>
+            </thingDefs>
+            <categories>
+                <li>Leathers</li>
+            </categories>
+        </fixedIngredientFilter>
+        <products>
+            <REE_EnchantmentBook_Building>3</REE_EnchantmentBook_Building>
+        </products>
+        <allowMixingIngredients>true</allowMixingIngredients>
+        <recipeUsers>
+            <li>TableMachining</li>
+            <li>TableSculpting</li>
+            <li>CraftingSpot</li>
+        </recipeUsers>
+        <displayPriority>103</displayPriority>
+    </RecipeDef>
+</Defs>

@@ -1,0 +1,14 @@
+<Defs>
+    <Notice.NoticeDef>
+        <defName>REE_Update_v1_35_3b</defName>
+        <label>Rim enchantment craft v1.35.3b Update Notice</label>
+        <description>Update Changelog:\n\nAdditions:\n- New Enchantment Visual Effect: Matrix Rain
+            \n
+            \nAdded a 5th enchantment visual effect type, "Matrix Rain," featuring a classic sci-fi The Matrix-style effect where characters flow downward across the equipment surface like cascading rain. Additionally, support for Taoist Nine-Character Mantra (Kuji-in) and Minecraft enchantment table's Standard Galactic Alphabet is also included.
+            \n
+            \nProvides 19 adjustable parameters, including but not limited to: fade/decay, speed, density, font size, brightness, glow intensity, character width, rotation angle, gradient curve, etc.
+            \n
+            \nSupports character set texture switching (3 built-in character sets), with visual effects fully customizable in the settings.</description>
+        <key>v1.35.3b</key>
+    </Notice.NoticeDef>
+</Defs>

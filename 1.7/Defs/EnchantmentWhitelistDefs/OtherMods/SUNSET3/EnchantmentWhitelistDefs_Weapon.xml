@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SUNSET3_TailBullet_cy</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SUNSET3.TailBullet_cy</typeString>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SUNSET3_DirectMissile_cy</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SUNSET3.DirectMissile_cy</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SUNSET3_SpatteredMissile_cy</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SUNSET3.SpatteredMissile_cy</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SUNSET3_DirectMissile_MS_cy</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SUNSET3.DirectMissile_MS_cy</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SUNSET3_ParticleBullet_cy</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SUNSET3.ParticleBullet_cy</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_SUNSET3_LaserBullet_cy</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>SUNSET3.LaserBullet_cy</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+</Defs>

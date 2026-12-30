@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--附魔书-->
+  <OrderedTakeGroupDef>
+    <defName>REE_EnchantmentBook</defName>
+    <label>enchantment book</label>
+    <max>1</max>
+  </OrderedTakeGroupDef>
+
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>REE_EnchantmentBook</defName>
+    <thingClass>REE.Thing_EnchantmentBook</thingClass>
+    <label>enchanted book</label>
+    <description>A book filled with mysterious spells, capable of carrying enchantment power.When enchanted, it can imbue other items or buildings with enchantments.</description>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>Buyable</tradeability>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <neverMultiSelect>true</neverMultiSelect>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <orderedTakeGroup>REE_EnchantmentBook</orderedTakeGroup>
+    <graphicData>
+      <texPath>REE/Things/Item/EnchantmentBook/EnchantmentBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MarketValue>5.9</MarketValue>      <!-- Can be used like meat in recipes -->
+      <Mass>0.049</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Using {0_label} to enchant an item.</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="CompProperties_Targetable">
+        <compClass>REE.CompTargetable_EnchantmentBook</compClass>
+      </li>
+      <li Class="REE.CompProperties_EnchantmentBook">
+        <moteDef>Mote_ResurrectFlash</moteDef>
+      </li>
+
+      <li Class="REE.CompProperties_Enchantment">
+        <enchantmentTags>
+          <li>EnchantmentBook</li>
+        </enchantmentTags>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <allowedArchonexusCount>40</allowedArchonexusCount>
+  </ThingDef>
+
+
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>REE_DisenchantBook</defName>
+    <label>disenchant book</label>
+    <description>A strange book capable of absorbing enchantment spells from items or buildings and transforming them into an enchanted book.</description>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>Buyable</tradeability>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <neverMultiSelect>true</neverMultiSelect>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>REE/Things/Item/EnchantmentBook/DisenchantBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MarketValue>5.9</MarketValue>      <!-- Can be used like meat in recipes -->
+      <Mass>0.049</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Using {0_label} to enchant an item.</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="CompProperties_Targetable">
+        <compClass>REE.CompTargetable_DisenchantBook</compClass>
+      </li>
+      <li Class="REE.CompProperties_EnchantmentBook">
+        <moteDef>Mote_ResurrectFlash</moteDef>
+        <isDisenchantBook>true</isDisenchantBook>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <allowedArchonexusCount>40</allowedArchonexusCount>
+  </ThingDef>
+
+  <!-- 武器附魔书 - 只能产生武器相关的附魔词条 -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>REE_EnchantmentBook_Weapon</defName>
+    <thingClass>REE.Thing_EnchantmentBook</thingClass>
+    <label>weapon enchantment book</label>
+    <description>A specialized book infused with martial magic, capable of carrying weapon enchantments. When enchanted, it can only generate weapon-related enchantments.</description>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>Buyable</tradeability>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <neverMultiSelect>true</neverMultiSelect>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <orderedTakeGroup>REE_EnchantmentBook</orderedTakeGroup>
+    <graphicData>
+      <texPath>REE/Things/Item/EnchantmentBook/EnchantmentBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,120,120)</color>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MarketValue>7.9</MarketValue>
+      <Mass>0.049</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Using {0_label} to enchant an item.</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="CompProperties_Targetable">
+        <compClass>REE.CompTargetable_EnchantmentBook</compClass>
+      </li>
+      <li Class="REE.CompProperties_EnchantmentBook">
+        <moteDef>Mote_ResurrectFlash</moteDef>
+        <useRestrictedTags>true</useRestrictedTags>
+        <restrictedTags>
+          <li>BulletEffect</li>
+          <li>MeleeEffect</li>
+        </restrictedTags>
+      </li>
+      <li Class="REE.CompProperties_Enchantment">
+        <enchantmentTags>
+          <li>EnchantmentBook</li>
+        </enchantmentTags>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <allowedArchonexusCount>40</allowedArchonexusCount>
+  </ThingDef>
+
+  <!-- 服装附魔书 - 只能产生服装相关的附魔词条 -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>REE_EnchantmentBook_Apparel</defName>
+    <thingClass>REE.Thing_EnchantmentBook</thingClass>
+    <label>apparel enchantment book</label>
+    <description>A specialized book infused with protective magic, capable of carrying apparel enchantments. When enchanted, it can only generate apparel-related enchantments.</description>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>Buyable</tradeability>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <neverMultiSelect>true</neverMultiSelect>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <orderedTakeGroup>REE_EnchantmentBook</orderedTakeGroup>
+    <graphicData>
+      <texPath>REE/Things/Item/EnchantmentBook/EnchantmentBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,00)</color>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MarketValue>7.9</MarketValue>
+      <Mass>0.049</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Using {0_label} to enchant an item.</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="CompProperties_Targetable">
+        <compClass>REE.CompTargetable_EnchantmentBook</compClass>
+      </li>
+      <li Class="REE.CompProperties_EnchantmentBook">
+        <moteDef>Mote_ResurrectFlash</moteDef>
+        <useRestrictedTags>true</useRestrictedTags>
+        <restrictedTags>
+          <li>ApparelEffect</li>
+        </restrictedTags>
+      </li>
+      <li Class="REE.CompProperties_Enchantment">
+        <enchantmentTags>
+          <li>EnchantmentBook</li>
+        </enchantmentTags>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <allowedArchonexusCount>40</allowedArchonexusCount>
+  </ThingDef>
+
+  <!-- 建筑附魔书 - 只能产生建筑相关的附魔词条 -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>REE_EnchantmentBook_Building</defName>
+    <thingClass>REE.Thing_EnchantmentBook</thingClass>
+    <label>building enchantment book</label>
+    <description>A specialized book infused with construction magic, capable of carrying building enchantments. When enchanted, it can only generate building-related enchantments.</description>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>Buyable</tradeability>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <neverMultiSelect>true</neverMultiSelect>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <orderedTakeGroup>REE_EnchantmentBook</orderedTakeGroup>
+    <graphicData>
+      <texPath>REE/Things/Item/EnchantmentBook/EnchantmentBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(150,160,255)</color>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MarketValue>7.9</MarketValue>
+      <Mass>0.049</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Using {0_label} to enchant an item.</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="CompProperties_Targetable">
+        <compClass>REE.CompTargetable_EnchantmentBook</compClass>
+      </li>
+      <li Class="REE.CompProperties_EnchantmentBook">
+        <moteDef>Mote_ResurrectFlash</moteDef>
+        <useRestrictedTags>true</useRestrictedTags>
+        <restrictedTags>
+          <li>TurretEffect</li>
+          <li>BuildingEffect</li>
+        </restrictedTags>
+      </li>
+      <li Class="REE.CompProperties_Enchantment">
+        <enchantmentTags>
+          <li>EnchantmentBook</li>
+        </enchantmentTags>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <allowedArchonexusCount>40</allowedArchonexusCount>
+  </ThingDef>
+</Defs>

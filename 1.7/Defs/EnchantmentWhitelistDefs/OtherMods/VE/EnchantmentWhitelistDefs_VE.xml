@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_VEF_NameSpace</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>NameSpace</whitelistType>
+    <typeString>VEF</typeString>
+  </REE.EnchantmentWhitelistDef>
+
+  <REE.EnchantmentWhitelistDef>
+    <defName>REE_EnchantmentWhitelistDef_VWEL_Bullet_LaserGeneric</defName>
+    <label>enchantment whitelist def</label>
+    <whitelistType>ProjectileClass</whitelistType>
+    <typeString>VEF.Weapons.LaserBeam</typeString>
+    <forbiddenTags>
+      <li>DirectDamageAddition</li>
+    </forbiddenTags>
+  </REE.EnchantmentWhitelistDef>
+</Defs>
